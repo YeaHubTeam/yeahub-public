@@ -115,3 +115,11 @@
 		padding-left: 4px;
 	}
 }
+
+@media (width <= 480px) {
+	.accordion .responsive-title {
+		line-height: 130%;
+		font-weight: var(--font-weight-500);
+		font-size: var(--font-size-p-m);
+	}
+}
