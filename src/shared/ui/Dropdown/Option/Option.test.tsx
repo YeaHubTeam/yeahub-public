@@ -83,3 +83,71 @@ it.each(['Enter', ' '])(
 		expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
 	},
 );
+
+it('selects a multiple checkbox only once and keeps disabled inactive', () => {
+	const onSelect = jest.fn();
+	const onChange = jest.fn();
+	const { rerender } = render(
+		<Option value="a" label="Alpha" multiple onClick={onSelect} onChange={onChange} />,
+	);
+	fireEvent.click(screen.getByRole('checkbox'));
+	expect(onChange).toHaveBeenCalledTimes(1);
+	expect(onSelect).not.toHaveBeenCalled();
+	rerender(
+		<Option value="a" label="Alpha" multiple disabled onClick={onSelect} onChange={onChange} />,
+	);
+	fireEvent.click(screen.getByRole('checkbox'));
+	expect(onChange).toHaveBeenCalledTimes(1);
+});
+it('routes checkbox activation to selection when no separate change handler exists', () => {
+	const onClick = jest.fn();
+	render(<Option value="a" label="Alpha" multiple onClick={onClick} />);
+	fireEvent.click(screen.getByRole('checkbox'));
+	expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+it('filters and clears a controlled dropdown input', () => {
+	const onChangeValue = jest.fn(),
+		onClear = jest.fn();
+	const { container } = render(
+		<Dropdown
+			label="Choose"
+			isInput
+			inputValue="jav"
+			onChangeValue={onChangeValue}
+			onChangeFilterValue={onClear}
+		>
+			<Option value="java" label="Java" />
+			<Option value="rust" label="Rust" />
+		</Dropdown>,
+	);
+	fireEvent.click(screen.getByRole('textbox'));
+	expect(screen.getByRole('option', { name: 'Java' })).toBeInTheDocument();
+	expect(screen.queryByRole('option', { name: 'Rust' })).not.toBeInTheDocument();
+	fireEvent.click(container.querySelector('.clear-button')!);
+	expect(onChangeValue).toHaveBeenCalledWith('');
+	expect(onClear).toHaveBeenCalledTimes(1);
+});
+
+it.each(['Enter', ' '])(
+	'activates a multiple option once with %s and keeps one tab stop',
+	(key) => {
+		const change = jest.fn(),
+			click = jest.fn();
+		render(<Option value="a" label="Alpha" multiple onClick={click} onChange={change} />);
+		const option = screen.getByRole('option');
+		const checkbox = screen.getByRole('checkbox', { name: 'Alpha' });
+		expect(option).toHaveAttribute('tabindex', '0');
+		expect(checkbox).toHaveAttribute('tabindex', '-1');
+		fireEvent.keyDown(option, { key });
+		expect(change).toHaveBeenCalledTimes(1);
+		expect(click).not.toHaveBeenCalled();
+	},
+);
+it('does not activate a disabled multiple option', () => {
+	const change = jest.fn();
+	render(<Option value="a" label="Alpha" multiple disabled onChange={change} />);
+	fireEvent.keyDown(screen.getByRole('option'), { key: 'Enter' });
+	fireEvent.click(screen.getByRole('checkbox', { name: 'Alpha' }));
+	expect(change).not.toHaveBeenCalled();
+});

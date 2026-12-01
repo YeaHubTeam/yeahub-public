@@ -33,6 +33,7 @@ export const Dropdown = ({
 	suffix,
 	size = 'L',
 	className,
+	style,
 	children,
 	onSelect,
 	width,
@@ -42,6 +43,7 @@ export const Dropdown = ({
 	inputValue,
 	onChangeValue,
 	onChangeFilterValue,
+	...otherProps
 }: DropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -91,8 +93,9 @@ export const Dropdown = ({
 
 	return (
 		<div
+			{...otherProps}
 			className={classNames(styles.dropdown, className)}
-			style={{ width }}
+			style={{ ...style, ...(width !== undefined ? { width } : {}) }}
 			ref={dropdownRef}
 			data-testid="dropdown"
 		>
