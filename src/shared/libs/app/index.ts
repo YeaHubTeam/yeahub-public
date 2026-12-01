@@ -1,5 +1,5 @@
 export { AVOS_TELEGRAM_URL } from './media';
-export type { SelectedEntity } from './types';
+export type { SelectedEntity, SortOrder } from './types';
 export { emailRule, passwordRules } from './regexp';
 export {
 	CONSENT_PROCESSING_LINK,

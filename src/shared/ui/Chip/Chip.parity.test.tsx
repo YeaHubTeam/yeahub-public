@@ -263,3 +263,21 @@ test('preserves inverse and disabled on skeleton', () => {
 	);
 	expect(screen.getByTestId(chipTestIDs.skeleton).querySelector('button')).toBeDisabled();
 });
+
+test('nonInteractive blocks both selection and deletion', () => {
+	const select = jest.fn();
+	const remove = jest.fn();
+	renderComponent(
+		<Chip label="Read only" nonInteractive onClick={select} onDelete={remove} active />,
+	);
+	const chip = screen.getByTestId(chipTestIDs.chip);
+	expect(chip).not.toHaveAttribute('role');
+	expect(chip).not.toHaveAttribute('tabindex');
+	expect(chip).toHaveClass('chip-active');
+	chip.click();
+	screen.getByTestId(chipTestIDs.icon).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+	chip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+	chip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+	expect(select).not.toHaveBeenCalled();
+	expect(remove).not.toHaveBeenCalled();
+});

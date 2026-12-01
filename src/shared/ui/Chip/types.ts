@@ -4,6 +4,8 @@ import { StatusChipVariant } from '../StatusChip';
 import type { TextVariant } from '../Text/types';
 
 export interface ChipProps {
+	nonInteractive?: boolean;
+	'aria-pressed'?: boolean;
 	variant?: 'small' | 'big';
 	theme?: 'primary' | 'outlined' | 'accent';
 	themeVariant?: StatusChipVariant;

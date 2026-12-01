@@ -1,4 +1,5 @@
 {
+	"sort": { "title": "Sort", "ascending": "Ascending", "descending": "Descending" },
 	"return": "Return",
 	"show_all": "View all",
 	"hide": "Hide",

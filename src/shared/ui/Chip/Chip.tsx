@@ -26,6 +26,7 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
 			onClick,
 			onDelete,
 			disablePointer,
+			nonInteractive = false,
 			dataTestId = chipTestIDs.chip,
 			...props
 		},
@@ -58,7 +59,7 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
 					{
 						[styles['chip-primary']]: theme === 'primary',
 						[styles['chip-outlined']]: theme === 'outlined',
-						[styles['chip-clickable']]: onClick,
+						[styles['chip-clickable']]: onClick && !nonInteractive,
 						[styles['chip-disabled']]: disabled,
 						[styles['chip-active']]: active,
 						[styles['chip-active-inverse']]: activeInverse,
@@ -66,12 +67,12 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
 					},
 					className,
 				)}
-				aria-hidden={disabled}
+				aria-hidden={disabled && !nonInteractive}
 				aria-disabled={disabled}
-				onClick={!disabled ? onClick : undefined}
-				onKeyDown={!disabled ? handleKeyDown : undefined}
-				role="button"
-				tabIndex={0}
+				onClick={!disabled && !nonInteractive ? onClick : undefined}
+				onKeyDown={!disabled && !nonInteractive ? handleKeyDown : undefined}
+				role={nonInteractive ? undefined : 'button'}
+				tabIndex={nonInteractive ? undefined : 0}
 				ref={ref}
 			>
 				{prefix && (
@@ -97,10 +98,11 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
 						className={styles['chip-delete-icon']}
 						dataTestId={chipTestIDs.icon}
 						aria-label="delete"
+						aria-hidden={nonInteractive || undefined}
 						icon="closeCircle"
 						size={20}
 						color={disabled ? 'black-100' : 'red-600'}
-						onClick={onDelete}
+						onClick={nonInteractive ? undefined : onDelete}
 					/>
 				)}
 			</div>
