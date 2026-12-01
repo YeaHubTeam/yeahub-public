@@ -8,6 +8,7 @@ import { IconSkeleton } from '@/shared/ui/Icon';
 import { TextSkeleton } from '@/shared/ui/Text';
 
 import styles from './Chip.module.css';
+import { chipTestIDs } from './constants';
 import { ChipProps } from './types';
 
 export const ChipSkeleton = forwardRef<HTMLDivElement, ChipProps>(
@@ -19,10 +20,12 @@ export const ChipSkeleton = forwardRef<HTMLDivElement, ChipProps>(
 			className,
 			disabled,
 			active,
+			activeInverse,
 			prefix,
 			onClick,
 			onDelete,
 			withText,
+			dataTestId = chipTestIDs.skeleton,
 			...props
 		},
 		ref,
@@ -36,6 +39,7 @@ export const ChipSkeleton = forwardRef<HTMLDivElement, ChipProps>(
 
 		return (
 			<div
+				data-testid={dataTestId}
 				{...props}
 				className={classNames(
 					styles['chip-wrapper'],
@@ -46,6 +50,7 @@ export const ChipSkeleton = forwardRef<HTMLDivElement, ChipProps>(
 						[styles['chip-clickable']]: onClick,
 						[styles['chip-disabled']]: disabled,
 						[styles['chip-active']]: active,
+						[styles['chip-active-inverse']]: activeInverse,
 					},
 					className,
 				)}
@@ -69,13 +74,19 @@ export const ChipSkeleton = forwardRef<HTMLDivElement, ChipProps>(
 					/>
 				)}{' '}
 				{onDelete && (
-					<IconSkeleton
-						className={styles['chip-delete-icon']}
-						icon="closeCircle"
-						size={20}
-						color={disabled ? 'black-100' : 'red-600'}
+					<button
+						type="button"
+						className={styles['chip-delete-button']}
 						onClick={onDelete}
-					/>
+						disabled={disabled}
+					>
+						<IconSkeleton
+							className={styles['chip-delete-icon']}
+							icon="closeCircle"
+							size={20}
+							color={disabled ? 'black-100' : 'red-600'}
+						/>
+					</button>
 				)}
 			</div>
 		);

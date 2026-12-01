@@ -7,12 +7,13 @@ export const TextSkeleton = ({
 	dataTestId,
 	className,
 	variant,
+	typography = 'standard',
 	width,
 }: Omit<TextProps, 'children'> & { width: string | number }) => {
 	const skeletonHeight: Record<TextVariant, number> = {
 		head1: 60 * 1.15,
-		head2: 40 * 1.15,
-		head3: 34 * 1.15,
+		head2: (typography === 'spacious' ? 40 : 34) * 1.15,
+		head3: (typography === 'spacious' ? 34 : 24) * 1.15,
 		head4: 18 * 1.27,
 		head5: 18 * 1.27,
 		body1: 12 * 1.2,

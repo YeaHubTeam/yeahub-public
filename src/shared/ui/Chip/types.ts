@@ -7,6 +7,8 @@ export interface ChipProps {
 	variant?: 'small' | 'big';
 	theme?: 'primary' | 'outlined' | 'accent';
 	themeVariant?: StatusChipVariant;
+	activeInverse?: boolean;
+	dataTestId?: string;
 	label?: string | ReactNode;
 	labelVariant?: TextVariant;
 	onDelete?: () => void;
@@ -19,3 +21,6 @@ export interface ChipProps {
 	style?: React.CSSProperties;
 	withText?: number | string;
 }
+
+export type ChipVariant = NonNullable<ChipProps['variant']>;
+export type ChipTheme = NonNullable<ChipProps['theme']>;

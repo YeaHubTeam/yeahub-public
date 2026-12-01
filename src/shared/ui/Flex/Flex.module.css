@@ -165,3 +165,11 @@
 .max-height {
 	height: 100%;
 }
+
+.gap2 {
+	gap: 2px;
+}
+
+.gap56 {
+	gap: 56px;
+}
