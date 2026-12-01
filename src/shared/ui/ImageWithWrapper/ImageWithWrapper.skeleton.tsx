@@ -1,10 +1,21 @@
 import classNames from 'classnames';
 
-import { Skeleton } from '@/shared/ui/Skeleton';
+import { Skeleton, type SkeletonBlockProps } from '@/shared/ui/Skeleton';
 
-import { ImageWithWrapperProps } from './ImageWithWrapper';
 import styles from './ImageWithWrapper.module.css';
 
-export const ImageWithWrapperSkeleton = ({ className }: ImageWithWrapperProps) => {
-	return <Skeleton className={classNames(styles.wrapper, className)} />;
+export const ImageWithWrapperSkeleton = ({
+	className,
+	width,
+	height,
+	borderRadius,
+}: Pick<SkeletonBlockProps, 'className' | 'width' | 'height' | 'borderRadius'>) => {
+	return (
+		<Skeleton
+			className={classNames(styles.wrapper, className)}
+			width={width}
+			height={height}
+			borderRadius={borderRadius}
+		/>
+	);
 };

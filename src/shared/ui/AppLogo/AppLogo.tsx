@@ -18,6 +18,8 @@ export interface AppLogoProps {
 	logoType?: 'light' | 'dark';
 	navigationFooter?: boolean;
 	disabled?: boolean;
+	fill?: 'white' | 'black';
+	isOpen?: boolean;
 }
 
 export const AppLogo = async ({
@@ -25,6 +27,8 @@ export const AppLogo = async ({
 	logoType = 'dark',
 	navigationFooter = false,
 	disabled = false,
+	fill,
+	isOpen = false,
 }: AppLogoProps) => {
 	const locale = await getLocale();
 	const t = await getTranslations(i18Namespace.header);
@@ -36,22 +40,25 @@ export const AppLogo = async ({
 	const content = (
 		<>
 			{!navigationFooter && (
-				<>
-					<Image
-						className={styles.logo}
-						src={logoSrc}
-						alt={t(Header.LOGO_ALT, { default: 'Yeahub logo' })}
-						width={33}
-						height={33}
-						unoptimized
-						priority
-					/>
-					<LogoText
-						className={classNames(styles['logo-text'], {
-							[styles['logo-text-header']]: !navigationFooter,
-						})}
-					/>
-				</>
+				<Image
+					className={styles.logo}
+					data-testid="AppLogo_Img"
+					src={logoSrc}
+					alt={t(Header.LOGO_ALT, { default: 'Yeahub logo' })}
+					width={33}
+					height={33}
+					unoptimized
+					priority
+				/>
+			)}
+			{(!isOpen || navigationFooter) && (
+				<LogoText
+					className={classNames(
+						styles['logo-text'],
+						{ [styles['logo-text-header']]: !navigationFooter },
+						fill && styles[fill],
+					)}
+				/>
 			)}
 		</>
 	);
@@ -62,7 +69,7 @@ export const AppLogo = async ({
 				data-testid="AppLogo_Link"
 				className={classNames(
 					styles['home-link'],
-					{ [styles.center]: navigationFooter },
+					{ [styles.center]: navigationFooter || isOpen },
 					styles['pointer-event-none'],
 				)}
 			>
@@ -74,9 +81,10 @@ export const AppLogo = async ({
 	return (
 		<Link
 			locale={locale}
+			aria-label={t(Header.LOGO_ALT, { default: 'Yeahub logo' })}
 			data-testid="AppLogo_Link"
 			href={targetHref}
-			className={classNames(styles['home-link'], { [styles.center]: navigationFooter })}
+			className={classNames(styles['home-link'], { [styles.center]: navigationFooter || isOpen })}
 		>
 			{content}
 		</Link>

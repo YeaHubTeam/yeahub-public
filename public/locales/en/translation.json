@@ -1,4 +1,8 @@
 {
+	"toast": {
+		"title": { "success": "Success!", "warning": "Warning!", "error": "Error!" },
+		"close": "Close notification"
+	},
 	"sort": {
 		"title": "Sort",
 		"ascending": "Ascending",
@@ -47,6 +51,29 @@
 			"title": "Failed to load data",
 			"subtitle": "Try again or refresh the page",
 			"submit": "Try again"
+		},
+		"access": {
+			"denied": {
+				"verify": {
+					"title": "No access to the page",
+					"description": "You do not have access to view this section because your account has not been verified",
+					"button": "For verification"
+				},
+				"subscription": {
+					"title": "No access to the page",
+					"description": "You do not have access to view this section because you do not have a subscription",
+					"button": "To subscriptions"
+				}
+			}
+		},
+		"empty": {
+			"title": "It looks like there is no data here yet",
+			"subtitle": "Data is added periodically, you just have to wait a bit",
+			"collection": {
+				"title": "It looks like there are no collection data",
+				"subtitle": "Try refreshing the page or repeating the request",
+				"submit": "Try again"
+			}
 		}
 	},
 	"access": {
@@ -75,5 +102,34 @@
 	"day": {
 		"today": "Today",
 		"yesterday": "Yesterday"
+	},
+	"delete": "Delete",
+	"reset": "Reset",
+	"total": {
+		"questions": "Total questions"
+	},
+	"modal": {
+		"block": {
+			"title": "Confirm action",
+			"description": "You have unsaved data. Do you want to continue?"
+		},
+		"actions": {
+			"ok": "Yes",
+			"cancel": "No"
+		},
+		"cancel": {
+			"changes": "Are you sure you want to undo the changes?"
+		},
+		"delete": {
+			"title": "Do you really want to delete elements?",
+			"confirmation": "{count, plural, one {Do you really want to delete # element?} other {Do you really want to delete # elements?}}"
+		}
+	},
+	"tooltip": {
+		"collections": {
+			"disabled": {
+				"info": "You don't have access to this feature"
+			}
+		}
 	}
 }

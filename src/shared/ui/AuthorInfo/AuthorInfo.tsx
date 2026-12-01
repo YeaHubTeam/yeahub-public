@@ -12,11 +12,11 @@ import { Text } from '@/shared/ui/Text';
 export interface AuthorInfoProps {
 	createdBy: Author;
 	isCenter?: boolean;
+	path?: string;
 }
 
-export const AuthorInfo = ({ createdBy, isCenter }: AuthorInfoProps) => {
+export const AuthorInfo = ({ createdBy, isCenter, path = ROUTES.users.page }: AuthorInfoProps) => {
 	const t = useTranslations(i18Namespace.translation);
-	const path = ROUTES.users.page;
 
 	return (
 		<Flex justify={isCenter ? 'center' : 'start'} gap="4">

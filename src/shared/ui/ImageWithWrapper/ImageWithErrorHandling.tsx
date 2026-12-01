@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import Image from 'next/image';
 
-import EmptyStub from '@/shared/assets/icons/emptyStub.svg';
+import ErrorStub from '@/shared/assets/icons/errorStub.svg';
 
 import styles from './ImageWithWrapper.module.css';
 
@@ -17,7 +17,7 @@ export const ImageWithErrorHandling = ({ src, alt }: ImageWithErrorHandlingProps
 	const [isError, setIsError] = useState(false);
 
 	if (isError) {
-		return <EmptyStub className={styles.svg} />;
+		return <ErrorStub className={styles.svg} data-testid="ImageWithWrapper_Error" />;
 	}
 
 	return (
