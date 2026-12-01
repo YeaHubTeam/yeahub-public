@@ -6,6 +6,7 @@ import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { TextHtml } from './TextHtml';
+import { alignmentFixtures, htmlFixtures, unsafeHtmlFixtures } from './htmlFixtures';
 import { normalizeHtmlContent } from './normalizeHtmlContent';
 import { processHtmlContent } from './processHtmlContent';
 
@@ -190,4 +191,36 @@ it('does not keep !important from other properties when preserving normal alignm
 	expect(
 		processHtmlContent('<p style="color:red!important;text-align:center">Text</p>').processedHtml,
 	).toBe('<p style="text-align: center">Text</p>');
+});
+
+test.each(htmlFixtures)('retains shared fixture $name', ({ html, selector, count }) => {
+	const { processedHtml } = processHtmlContent(html);
+	const doc = documentOf(processedHtml);
+	expect(doc.querySelectorAll(selector)).toHaveLength(count);
+});
+
+test.each(unsafeHtmlFixtures)('removes unsafe shared fixture $name', ({ html, forbidden }) => {
+	const { processedHtml } = processHtmlContent(html);
+	const doc = documentOf(processedHtml);
+	expect(doc.querySelector(forbidden)).toBeNull();
+});
+
+test.each(alignmentFixtures)('shared CSS policy: $name', ({ html, style }) => {
+	const { processedHtml } = processHtmlContent(html);
+	const doc = documentOf(processedHtml);
+	expect(doc.querySelector('p')?.getAttribute('style')).toBe(style);
+	expect(doc.querySelector('p')?.textContent).toBe('Visible');
+	const again = processHtmlContent(processedHtml).processedHtml;
+	const repeated = documentOf(again);
+	expect(repeated.querySelector('p')?.getAttribute('style')).toBe(style);
+	expect(repeated.querySelector('p')?.textContent).toBe('Visible');
+});
+test('shared code content and language survive processing', () => {
+	const { processedHtml, codeBlocks } = processHtmlContent(
+		'<pre><code class="language-javascript">const answer = 42;\n\nreturn answer;</code></pre>',
+	);
+	const doc = documentOf(processedHtml);
+	expect(doc.querySelector('code')?.textContent).toContain('const answer = 42;');
+	expect(codeBlocks[0].content).toContain('return answer;');
+	expect(codeBlocks[0].language).toBe('javascript');
 });

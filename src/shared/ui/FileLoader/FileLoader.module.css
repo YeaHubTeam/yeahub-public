@@ -1,0 +1,28 @@
+.file-upload-container {
+  padding: 0 40px;
+  width: 100%;
+  min-height: 188px;
+  border: 2px dashed var(--color-purple-400);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.file-upload-container.active {
+  background-color: var(--background-progress-bar);
+}
+
+.file-input {
+  opacity: 0;
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  line-height: 0;
+}
+
+.file-upload-container.disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

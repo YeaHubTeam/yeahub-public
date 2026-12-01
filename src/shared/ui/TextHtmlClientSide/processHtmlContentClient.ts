@@ -21,7 +21,36 @@ export interface ProcessHtmlClientResult {
 export function processHtmlContentClient(html: string): ProcessHtmlClientResult {
 	const normalizedHtml = normalizeHtmlContent(html);
 
-	const sanitizedHtml = DOMPurify.sanitize(normalizedHtml, {
+	const purifier = DOMPurify(window);
+	const alignmentTags = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+	const alignments = new Set(['left', 'center', 'right', 'justify']);
+	const verifiedAlignments = new WeakMap<Element, string>();
+	purifier.addHook('uponSanitizeAttribute', (node, attribute) => {
+		if (
+			attribute.attrName !== 'style' ||
+			node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ||
+			!alignmentTags.has(node.localName)
+		)
+			return;
+		const declarations = attribute.attrValue
+			.split(';')
+			.filter((value) => /^\s*text-align\s*:/i.test(value));
+		if (
+			declarations.length !== 1 ||
+			!/^\s*text-align\s*:\s*(left|center|right|justify)\s*$/i.test(declarations[0])
+		)
+			return;
+		const style = document.createElement('span').style;
+		style.cssText = attribute.attrValue;
+		const alignment = style.getPropertyValue('text-align').trim().toLowerCase();
+		if (alignments.has(alignment) && style.getPropertyPriority('text-align') === '')
+			verifiedAlignments.set(node, alignment);
+	});
+	purifier.addHook('afterSanitizeAttributes', (node) => {
+		const alignment = verifiedAlignments.get(node);
+		if (alignment) node.setAttribute('style', `text-align: ${alignment}`);
+	});
+	const sanitizedHtml = purifier.sanitize(normalizedHtml, {
 		ADD_TAGS: ['pre', 'code'],
 		ADD_ATTR: ['class', 'data-code-id'],
 		FORBID_ATTR: ['style'],

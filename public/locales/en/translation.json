@@ -1,5 +1,34 @@
 {
-	"sort": { "title": "Sort", "ascending": "Ascending", "descending": "Descending" },
+	"sort": {
+		"title": "Sort",
+		"ascending": "Ascending",
+		"descending": "Descending"
+	},
+	"file_loader": {
+		"link": "Click to change",
+		"text": "or drag here",
+		"limit": "up to {maxFileMBSize} MB",
+		"invalid": "Some files do not meet the accepted format or size."
+	},
+	"code_editor": {
+		"title": "Code editor",
+		"run": "Run",
+		"result": "Result"
+	},
+	"image_loader": {
+		"image": "image",
+		"delete": "Delete image",
+		"loading": "Loading",
+		"error": "Could not load image",
+		"crop_title": "Select an area",
+		"save": "Save",
+		"change": "Change image",
+		"preview": "Image preview",
+		"preview_large": "Large avatar preview",
+		"preview_small": "Small avatar preview",
+		"min_resolution": "Minimum image resolution: {resolution}",
+		"max_resolution": "Maximum image resolution: {resolution}"
+	},
 	"return": "Return",
 	"show_all": "View all",
 	"hide": "Hide",
