@@ -151,3 +151,70 @@ it('does not activate a disabled multiple option', () => {
 	fireEvent.click(screen.getByRole('checkbox', { name: 'Alpha' }));
 	expect(change).not.toHaveBeenCalled();
 });
+
+it('navigates enabled options with arrows and returns focus on Escape', () => {
+	render(
+		<Dropdown label="Choose">
+			<Option value="a" label="Alpha" />
+			<Option value="b" label="Beta" disabled />
+			<Option value="c" label="Gamma" />
+		</Dropdown>,
+	);
+	const select = screen.getByTestId('dropdown-select');
+	select.focus();
+	fireEvent.keyDown(select, { key: 'Enter' });
+	fireEvent.keyDown(select, { key: 'ArrowDown' });
+	expect(screen.getByRole('option', { name: 'Alpha' })).toHaveFocus();
+	fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
+	expect(screen.getByRole('option', { name: 'Gamma' })).toHaveFocus();
+	fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+	expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+	expect(select).toHaveFocus();
+});
+
+it('closes on an outside click and preserves multiple selections', () => {
+	const onSelect = jest.fn();
+	render(
+		<>
+			<Dropdown label="Choose" multiple onSelect={onSelect}>
+				<Option value="a" label="Alpha" />
+				<Option value="b" label="Beta" />
+			</Dropdown>
+			<button>Outside</button>
+		</>,
+	);
+	fireEvent.click(screen.getByTestId('dropdown-select'));
+	fireEvent.click(screen.getByRole('option', { name: 'Alpha' }));
+	fireEvent.click(screen.getByRole('option', { name: 'Beta' }));
+	expect(onSelect.mock.calls).toEqual([['a'], ['b']]);
+	expect(screen.getByRole('listbox')).toBeInTheDocument();
+	fireEvent.mouseDown(screen.getByRole('button', { name: 'Outside' }));
+	expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+});
+
+it('opens and filters from the input, clears the value and keeps input focus', () => {
+	const onChange = jest.fn();
+	const onClear = jest.fn();
+	const { container } = render(
+		<Dropdown
+			label="Choose"
+			isInput
+			inputValue="jav"
+			onChangeValue={onChange}
+			onChangeFilterValue={onClear}
+		>
+			<Option value="java" label="Java" />
+			<Option value="rust" label="Rust" />
+		</Dropdown>,
+	);
+	const input = screen.getByRole('textbox');
+	input.focus();
+	fireEvent.click(input);
+	expect(screen.getByRole('option', { name: 'Java' })).toBeInTheDocument();
+	expect(screen.queryByRole('option', { name: 'Rust' })).not.toBeInTheDocument();
+	fireEvent.change(input, { target: { value: 'rust' } });
+	expect(onChange).toHaveBeenCalledWith('rust');
+	fireEvent.click(container.querySelector('.clear-button')!);
+	expect(onChange).toHaveBeenLastCalledWith('');
+	expect(onClear).toHaveBeenCalledTimes(1);
+});

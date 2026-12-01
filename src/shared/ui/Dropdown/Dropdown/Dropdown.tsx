@@ -53,6 +53,34 @@ export const Dropdown = ({
 		if (!disabled) setIsOpen((prev) => !prev);
 	};
 
+	const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+		if (!isOpen) return;
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			event.stopPropagation();
+			setIsOpen(false);
+			dropdownRef.current?.querySelector<HTMLElement>('[data-testid="dropdown-select"]')?.focus();
+			return;
+		}
+		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+		const options = Array.from(
+			dropdownRef.current?.querySelectorAll<HTMLElement>(
+				'[role="option"][aria-disabled="false"]',
+			) ?? [],
+		);
+		if (!options.length) return;
+		event.preventDefault();
+		const current = options.indexOf(document.activeElement as HTMLElement);
+		const delta = event.key === 'ArrowDown' ? 1 : -1;
+		const next =
+			current === -1
+				? delta === 1
+					? 0
+					: options.length - 1
+				: (current + delta + options.length) % options.length;
+		options[next].focus();
+	};
+
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		if (!isInput) return;
 		onChangeValue?.(e.target.value);
@@ -97,6 +125,7 @@ export const Dropdown = ({
 			className={classNames(styles.dropdown, className)}
 			style={{ ...style, ...(width !== undefined ? { width } : {}) }}
 			ref={dropdownRef}
+			onKeyDown={handleKeyDown}
 			data-testid="dropdown"
 		>
 			<Select

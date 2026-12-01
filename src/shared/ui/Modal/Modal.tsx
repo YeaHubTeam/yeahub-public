@@ -5,6 +5,12 @@ import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import classNames from 'classnames';
 import { createPortal } from 'react-dom';
 
+import {
+	hasOverlay,
+	isTopOverlay,
+	lockScroll,
+	registerOverlay,
+} from '@/shared/libs/dom/overlay/scrollLock';
 import { Button } from '@/shared/ui/Button';
 import { Icon } from '@/shared/ui/Icon';
 import { Text } from '@/shared/ui/Text';
@@ -105,15 +111,13 @@ export const Modal = ({
 	useEffect(() => {
 		if (!isOpen || !portal) return;
 		const body = document.body;
-		const previousOverflow = body.style.overflow;
 		const opener = document.activeElement;
-		body.style.overflow = 'hidden';
+		const releaseScroll = lockScroll(body);
 		body.appendChild(portal);
 		const dialog = overlayRef.current;
-		const isTopDialog = () => {
-			const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
-			return dialogs[dialogs.length - 1] === dialog;
-		};
+		if (!dialog) return releaseScroll;
+		const unregisterOverlay = registerOverlay(dialog);
+		const isTopDialog = () => isTopOverlay(dialog);
 		const focusInside = () => {
 			if (dialog) (focusableElements(dialog)[0] ?? dialog).focus();
 		};
@@ -159,9 +163,17 @@ export const Modal = ({
 		return () => {
 			document.removeEventListener('focusin', trapFocus);
 			document.removeEventListener('keydown', trapKeys, true);
+			const wasTop = isTopDialog();
+			unregisterOverlay();
 			portal.remove();
-			body.style.overflow = previousOverflow;
-			if (opener instanceof HTMLElement && isAvailable(opener)) opener.focus();
+			releaseScroll();
+			if (
+				wasTop &&
+				opener instanceof HTMLElement &&
+				isAvailable(opener) &&
+				(!hasOverlay() || opener.closest('[role="dialog"][aria-modal="true"]'))
+			)
+				opener.focus();
 		};
 	}, [isOpen, portal]);
 
