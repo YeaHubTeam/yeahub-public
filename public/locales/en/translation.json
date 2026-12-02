@@ -110,6 +110,11 @@
 	"total": {
 		"questions": "Total questions"
 	},
+	"calendar": {
+		"previousMonth": "Previous month",
+		"nextMonth": "Next month",
+		"open": "Open calendar"
+	},
 	"modal": {
 		"block": {
 			"title": "Confirm action",
