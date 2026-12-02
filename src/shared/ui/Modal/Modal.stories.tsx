@@ -6,7 +6,7 @@ import { Button } from '@/shared/ui/Button';
 import { Modal } from '@/shared/ui/Modal';
 
 const meta = {
-	title: 'UI/Modal',
+	title: 'UI/Overlays/Modal',
 	component: Modal,
 	args: { isOpen: false, onClose: () => {} },
 } satisfies Meta<typeof Modal>;

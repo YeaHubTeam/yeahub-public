@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs';
 import { ToggleShowAllButton } from '@/shared/ui/ToggleShowAllButton';
 
 const meta = {
-	title: 'UI/ToggleShowAllButton',
+	title: 'UI/Buttons & Actions/ToggleShowAllButton',
 	component: ToggleShowAllButton,
 	args: { isToggled: false, onToggle: () => {} },
 } satisfies Meta<typeof ToggleShowAllButton>;

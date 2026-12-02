@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Text, type TextProps, textMaxRows, variantToTagMapping } from '@/shared/ui/Text/Text';
 
 const meta: Meta<typeof Text> = {
-	title: 'UI/Text',
+	title: 'UI/Data Display/Text',
 	component: Text,
 	parameters: {
 		layout: 'centered',
@@ -57,6 +57,23 @@ export const Colors: Story = {
 			<Text variant="body1" color="red-700">
 				Ошибка
 			</Text>
+		</div>
+	),
+};
+
+export const Typography: Story = {
+	render: () => (
+		<div>
+			{(['head1', 'head2', 'head3', 'body1', 'body3', 'body6'] as const).map((variant) => (
+				<div key={variant}>
+					<Text variant={variant} typography="standard">
+						{variant} standard — Текст
+					</Text>
+					<Text variant={variant} typography="spacious">
+						{variant} spacious — Текст
+					</Text>
+				</div>
+			))}
 		</div>
 	),
 };

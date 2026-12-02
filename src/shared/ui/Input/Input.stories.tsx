@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Input } from '@/shared/ui/Input';
 
 const meta = {
-	title: 'UI/Input',
+	title: 'UI/Forms/Input',
 	component: Input,
 	args: { label: 'Поле', placeholder: 'Введите текст' },
 } satisfies Meta<typeof Input>;
@@ -19,4 +19,14 @@ export const Controlled: Story = {
 		const [value, setValue] = useState('Текст');
 		return <Input {...args} value={value} onChange={(event) => setValue(event.target.value)} />;
 	},
+};
+
+export const Readonly: Story = { args: { value: 'Только чтение', readOnly: true } };
+export const Sizes: Story = {
+	render: (args) => (
+		<div style={{ display: 'grid', gap: 12 }}>
+			<Input {...args} size="L" placeholder="Large" />
+			<Input {...args} size="S" placeholder="Small" />
+		</div>
+	),
 };
