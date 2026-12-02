@@ -11,6 +11,7 @@ import { Text } from '@/shared/ui/Text';
 import { Button } from '../Button';
 import { TextVariant } from '../Text/types';
 import styles from './Banner.module.css';
+import { bannerTestIds } from './constants';
 
 interface BannerProps {
 	img: string | StaticImageData;
@@ -24,6 +25,7 @@ interface BannerProps {
 	buttonLabel?: string;
 	buttonClassName?: string;
 	onButtonClick?: () => void;
+	imageVariant?: 'default' | 'platform';
 }
 
 export const Banner = ({
@@ -38,6 +40,7 @@ export const Banner = ({
 	buttonLabel,
 	buttonClassName,
 	onButtonClick,
+	imageVariant = 'default',
 }: BannerProps) => {
 	const { isLargeScreen, isLaptop } = useScreenSize();
 	const textColor = color === 'white' ? 'black-900' : 'white-900';
@@ -52,22 +55,47 @@ export const Banner = ({
 	const textVariant = titleVariant || (isLargeScreen || isLaptop ? 'body6' : 'body5-accent');
 
 	return (
-		<Flex className={wrapperClassName} align="center" gap="10">
-			<Flex gap="20" align="center" className={innerWrapClassName}>
-				<Image src={img} className={classNames(styles.img, imgClassName)} alt={alt} />
+		<Flex className={wrapperClassName} align="center" gap="10" dataTestId={bannerTestIds.wrapper}>
+			<Flex
+				gap="20"
+				align="center"
+				className={innerWrapClassName}
+				dataTestId={bannerTestIds.innerWrapper}
+			>
+				<Image
+					src={img}
+					{...(typeof img === 'string'
+						? {
+								width: 96,
+								height: 96,
+								unoptimized: true,
+								...(className === 'alarm' ? {} : { style: { height: 'auto' } }),
+							}
+						: {})}
+					className={classNames(styles.img, imgClassName, {
+						[styles['platform-img']]: imageVariant === 'platform',
+					})}
+					alt={alt}
+					data-testid={bannerTestIds.image}
+				/>
 				{title && (
-					<Text variant={textVariant} color={textColor}>
+					<Text variant={textVariant} color={textColor} dataTestId={bannerTestIds.title}>
 						{title}
 					</Text>
 				)}
 				{description && (
-					<Text variant="body3-accent" color={textColor}>
+					<Text variant="body3-accent" color={textColor} dataTestId={bannerTestIds.description}>
 						{description}
 					</Text>
 				)}
 			</Flex>
 			{buttonLabel && (
-				<Button size="large" className={buttonClassName} onClick={onButtonClick}>
+				<Button
+					dataTestId={bannerTestIds.button}
+					size="large"
+					className={buttonClassName}
+					onClick={onButtonClick}
+				>
 					{buttonLabel}
 				</Button>
 			)}

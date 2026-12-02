@@ -90,3 +90,25 @@
 .close-icon path {
   fill: var(--icon-color-red);
 }
+
+.absolute {
+  position: absolute;
+}
+
+.close-button {
+  display: flex;
+  margin: 16px 16px 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.close-button .close-icon {
+  margin: 0;
+}
+
+.close-button:focus-visible {
+  outline: 2px solid var(--color-purple-700);
+  outline-offset: 2px;
+}

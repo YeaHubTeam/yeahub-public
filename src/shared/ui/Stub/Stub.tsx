@@ -9,6 +9,7 @@ import classNames from 'classnames';
 import { useTranslations } from 'next-intl';
 
 import AccessDeniedImg from '@/shared/assets/images/accessDenied.png';
+import EmptyImg from '@/shared/assets/images/empty.png';
 import LoadError from '@/shared/assets/images/loadError.png';
 import FilterEmptyImg from '@/shared/assets/images/notFound.avif';
 import SearchImg from '@/shared/assets/images/searchPage.png';
@@ -20,8 +21,8 @@ import { Flex } from '@/shared/ui/Flex';
 import { Text } from '@/shared/ui/Text';
 
 import styles from './Stub.module.css';
-
-type StubType = 'empty' | 'error' | 'access-denied' | 'filter-empty';
+import { stubTestIds } from './constants';
+import type { StubType } from './types';
 
 type StubProps = {
 	type: StubType;
@@ -29,10 +30,19 @@ type StubProps = {
 	subtitle?: string;
 	buttonText?: string;
 	className?: string;
-	onClick?: () => void;
+	appearance?: 'default' | 'detailed';
+	onClick?: React.MouseEventHandler<HTMLButtonElement>;
 };
 
-export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: StubProps) => {
+export const Stub = ({
+	type,
+	title,
+	subtitle,
+	buttonText,
+	className,
+	appearance = 'default',
+	onClick,
+}: StubProps) => {
 	const router = useRouter();
 	const pathname = usePathname();
 	const t = useTranslations(i18Namespace.translation);
@@ -46,6 +56,8 @@ export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: 
 		empty: '',
 		'access-denied': t(Translation.ACCESS_DENIED_TITLE),
 		'filter-empty': t(Translation.STUB_FILTER_TITLE),
+		'access-denied-verify': t('stub.access.denied.verify.title'),
+		'access-denied-subscription': t('stub.access.denied.subscription.title'),
 	};
 
 	const subtitleByType: Record<StubType, string> = {
@@ -53,6 +65,8 @@ export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: 
 		empty: '',
 		'access-denied': t(Translation.ACCESS_DENIED_DESCRIPTION),
 		'filter-empty': t(Translation.STUB_FILTER_SUBTITLE),
+		'access-denied-verify': t('stub.access.denied.verify.description'),
+		'access-denied-subscription': t('stub.access.denied.subscription.description'),
 	};
 
 	const buttonTextByType: Record<StubType, string> = {
@@ -60,6 +74,8 @@ export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: 
 		empty: '',
 		'access-denied': t(Translation.ACCESS_DENIED_BUTTON),
 		'filter-empty': t(Translation.RESET_FILTERS),
+		'access-denied-verify': t('stub.access.denied.verify.button'),
+		'access-denied-subscription': t('stub.access.denied.subscription.button'),
 	};
 
 	const imgByType: Record<StubType, StaticImageData> = {
@@ -67,16 +83,24 @@ export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: 
 		error: LoadError,
 		'access-denied': AccessDeniedImg,
 		'filter-empty': FilterEmptyImg,
+		'access-denied-verify': AccessDeniedImg,
+		'access-denied-subscription': AccessDeniedImg,
 	};
 
-	const resolvedTitle = title ?? titleByType[type];
-	const resolvedSubtitle = subtitle ?? subtitleByType[type];
+	const resolvedTitle =
+		title ??
+		(appearance === 'detailed' && type === 'empty' ? t('stub.empty.title') : titleByType[type]);
+	const resolvedSubtitle =
+		subtitle ??
+		(appearance === 'detailed' && type === 'empty'
+			? t('stub.empty.subtitle')
+			: subtitleByType[type]);
 	const resolvedButtonText = buttonText ?? buttonTextByType[type];
 	const resolvedButtonType = type === 'filter-empty' ? 'outline' : 'primary';
 
-	const handleClick = () => {
+	const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
 		if (onClick) {
-			onClick();
+			onClick(event);
 			return;
 		}
 
@@ -98,21 +122,44 @@ export const Stub = ({ type, title, subtitle, buttonText, className, onClick }: 
 	return (
 		<Card withOutsideShadow className={classNames(styles.wrapper, className)}>
 			<Flex gap="20" justify="between" align="center" direction="column">
-				<Image src={imgByType[type]} alt="" loading="lazy" className={styles.img} height={186} />
+				<Image
+					src={
+						appearance === 'detailed' && type === 'empty'
+							? EmptyImg
+							: appearance === 'detailed' && type === 'filter-empty'
+								? SearchImg
+								: imgByType[type]
+					}
+					alt=""
+					loading="lazy"
+					className={styles.img}
+					height={186}
+				/>
 
 				{(resolvedTitle || resolvedSubtitle) && (
-					<Flex gap="6" align="center" direction="column">
-						{Boolean(resolvedTitle) && <Text variant={titleVariant}>{resolvedTitle}</Text>}
-						{Boolean(resolvedSubtitle) && <Text variant="body3">{resolvedSubtitle}</Text>}
+					<Flex gap="6" align="center" direction="column" dataTestId={stubTestIds.container}>
+						{Boolean(resolvedTitle) && (
+							<Text variant={titleVariant} dataTestId={stubTestIds.title}>
+								{resolvedTitle}
+							</Text>
+						)}
+						{Boolean(resolvedSubtitle) && (
+							<Text variant="body3" dataTestId={stubTestIds.subtitle}>
+								{resolvedSubtitle}
+							</Text>
+						)}
 					</Flex>
 				)}
 
 				{Boolean(resolvedButtonText) && (
 					<Button
+						dataTestId={stubTestIds.button}
 						size="large"
 						variant={resolvedButtonType}
 						onClick={handleClick}
-						disabled={!handleClick}
+						disabled={
+							(type === 'access-denied-verify' || type === 'access-denied-subscription') && !onClick
+						}
 						className={styles.button}
 					>
 						{resolvedButtonText}

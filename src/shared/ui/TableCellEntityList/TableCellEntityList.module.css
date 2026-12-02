@@ -1,0 +1,30 @@
+.icon {
+  flex-shrink: 0;
+  transition: transform 0.3s ease-in-out;
+}
+
+.icon.opened {
+  transform: rotate(-180deg);
+}
+
+.button {
+  display: inline-flex;
+  justify-self: flex-start;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.icon path {
+  stroke: var(--color-purple-700);
+}
+
+.link * {
+  display: inline;
+}

@@ -7,10 +7,12 @@ import ArrowRightUp from '@/shared/assets/icons/arrowRightUp.svg';
 import ArrowSelect from '@/shared/assets/icons/arrowSelect.svg';
 import ArrowShortDown from '@/shared/assets/icons/arrowShortDown.svg';
 import ArrowUpSquare from '@/shared/assets/icons/arrowUpSquare.svg';
+import ArrowsCounterClockwise from '@/shared/assets/icons/arrowsCounterClockwise.svg';
 import BagSimple from '@/shared/assets/icons/bagSimple.svg';
 import Bar from '@/shared/assets/icons/bar.svg';
 import Behance from '@/shared/assets/icons/behance.svg';
 import Burger from '@/shared/assets/icons/burger.svg';
+import BurgerAndCross from '@/shared/assets/icons/burgerAndCross.svg';
 import Calendar from '@/shared/assets/icons/calendar.svg';
 import CalendarNoDots from '@/shared/assets/icons/calendarNoDots.svg';
 import Check from '@/shared/assets/icons/check.svg';
@@ -24,6 +26,7 @@ import Collection from '@/shared/assets/icons/collection.svg';
 import Companies from '@/shared/assets/icons/companies.svg';
 import Compass from '@/shared/assets/icons/compass.svg';
 import Copy from '@/shared/assets/icons/copy.svg';
+import Cross from '@/shared/assets/icons/cross.svg';
 import Cursor from '@/shared/assets/icons/cursorSquare.svg';
 import Dislike from '@/shared/assets/icons/dislike.svg';
 import DotsThree from '@/shared/assets/icons/dotsThree.svg';
@@ -74,6 +77,7 @@ import Settings from '@/shared/assets/icons/settings.svg';
 import Skills from '@/shared/assets/icons/skillsIcon.svg';
 import SlidersHorizontal from '@/shared/assets/icons/slidersHorizontal.svg';
 import Specialization from '@/shared/assets/icons/specialization.svg';
+import SquareSortVertical from '@/shared/assets/icons/squareSortVertical.svg';
 import StarFall from '@/shared/assets/icons/starFall.svg';
 import Student from '@/shared/assets/icons/student.svg';
 import SuccessCircle from '@/shared/assets/icons/successCircle.svg';
@@ -95,6 +99,7 @@ import Warning from '@/shared/assets/icons/warning.svg';
 import Watch from '@/shared/assets/icons/watch.svg';
 import Whatsapp from '@/shared/assets/icons/whatsapp.svg';
 import Wifi from '@/shared/assets/icons/wifi.svg';
+import X from '@/shared/assets/icons/x.svg';
 import YeaHubCommunity from '@/shared/assets/icons/yeaHubCommunity.svg';
 import Youtube from '@/shared/assets/icons/youtube.svg';
 import YoutubeWithBackground from '@/shared/assets/icons/youtubeWithBackground.svg';
@@ -102,6 +107,13 @@ import YoutubeWithBackground from '@/shared/assets/icons/youtubeWithBackground.s
 import { IconComponent, IconName } from './types';
 
 export const icons: Record<IconName, IconComponent> = {
+	arrowsCounterClockwise: ArrowsCounterClockwise,
+	burgerAndCross: BurgerAndCross,
+	cross: Cross,
+	squareSortVertical: SquareSortVertical,
+	x: X,
+	questions: Question,
+	referralsIcon: Referrals,
 	arrowLeft: ArrowLeft,
 	arrowRight: ArrowRight,
 	arrowRightUp: ArrowRightUp,

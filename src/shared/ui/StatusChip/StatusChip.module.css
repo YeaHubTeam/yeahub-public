@@ -1,4 +1,7 @@
 .wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 2px 8px;
   width: fit-content;
 }
@@ -105,6 +108,16 @@
 }
 
 .size-large {
+  height: 32px;
+  border-radius: 8px;
+}
+
+button.wrapper {
+  border: 0;
+  font: inherit;
+}
+
+.size-medium-rounded {
   height: 32px;
   border-radius: 8px;
 }

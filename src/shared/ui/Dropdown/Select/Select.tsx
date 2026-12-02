@@ -71,7 +71,8 @@ export const Select = ({
 			onKeyDown={handleKeyDown}
 			role="button"
 			aria-expanded={isOpen}
-			tabIndex={0}
+			aria-disabled={disabled}
+			tabIndex={disabled ? -1 : 0}
 			data-testid="dropdown-select"
 		>
 			{prefix && <span className={styles['select-prefix']}>{prefix}</span>}

@@ -1,0 +1,32 @@
+.button {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	height: 20px;
+	border: 0;
+	background: transparent;
+	color: var(--color-purple-700);
+	font-weight: var(--font-weight-500);
+	font-size: var(--font-size-p-s);
+	cursor: pointer;
+}
+
+.button:hover {
+	text-decoration: underline;
+}
+
+.button:focus-visible {
+	color: var(--color-purple-800);
+}
+
+.button:active {
+	color: var(--color-purple-800);
+	text-decoration: underline;
+}
+
+.button svg {
+	color: inherit;
+}

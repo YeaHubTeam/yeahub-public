@@ -72,3 +72,26 @@ describe('Popover accessible name and existing interactions', () => {
 		expect(trigger).toHaveAttribute('aria-expanded', 'false');
 	});
 });
+
+it('keeps controlled state under the parent and calls outside callback without closing itself', async () => {
+	const outside = jest.fn();
+	const user = userEvent.setup();
+	const view = render(
+		<>
+			<Popover isOpen onClickOutside={outside} body={<button>Action</button>}>
+				{({ onToggle }) => <button onClick={onToggle}>Open</button>}
+			</Popover>
+			<button>Outside</button>
+		</>,
+	);
+	expect(await screen.findByRole('dialog')).toBeInTheDocument();
+	await user.click(screen.getByRole('button', { name: 'Outside' }));
+	expect(outside).toHaveBeenCalledTimes(1);
+	expect(screen.getByRole('dialog')).toBeInTheDocument();
+	view.rerender(
+		<Popover isOpen={false} onClickOutside={outside} body="Content">
+			{({ onToggle }) => <button onClick={onToggle}>Open</button>}
+		</Popover>,
+	);
+	expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});

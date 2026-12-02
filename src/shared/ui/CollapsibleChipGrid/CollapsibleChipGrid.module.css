@@ -10,3 +10,32 @@
 	max-height: var(--grid-max-height);
 	transition: max-height 0.3s ease;
 }
+
+.toggle {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	height: 20px;
+	border: 0;
+	background: transparent;
+	color: var(--color-purple-700);
+	cursor: pointer;
+	font-weight: var(--font-weight-500);
+	font-size: var(--font-size-p-s);
+}
+
+.toggle:hover,
+.toggle:active {
+	text-decoration: underline;
+}
+
+.toggle:focus-visible,
+.toggle:active {
+	color: var(--color-purple-800);
+}
+
+.item {
+	display: contents;
+}

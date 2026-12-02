@@ -7,6 +7,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Main, i18Namespace, routing } from '@/shared/config';
+import { ToastProvider } from '@/shared/ui/Toast';
 
 import { AuthRefreshProvider } from './_providers/AuthRefreshProvider';
 
@@ -60,6 +61,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
 		<NextIntlClientProvider locale={locale} messages={messages}>
 			<AuthRefreshProvider>
 				{children}
+				<ToastProvider />
 				<div id="drawer-root" />
 			</AuthRefreshProvider>
 		</NextIntlClientProvider>

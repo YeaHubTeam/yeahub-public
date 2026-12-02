@@ -17,7 +17,7 @@ interface BadgeProps {
 	variant?: 'red' | 'purple';
 }
 
-export const Badge = ({
+export const IconBadge = ({
 	icon,
 	text,
 	className,
@@ -45,3 +45,5 @@ export const Badge = ({
 		) : null}
 	</Flex>
 );
+
+export { IconBadge as Badge };
