@@ -37,53 +37,72 @@ export const SelectorFixtures = ({
 			const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 			const url = new URL(raw, window.location.href);
 			const path = url.pathname;
-			const rows = path.endsWith('/skills')
-				? url.searchParams.get('specializations') === '2'
-					? [{ id: 3, title: 'Node.js', description: '', specializations: [] }]
-					: [
-							{ id: 1, title: 'TypeScript', description: '', specializations: [] },
-							{ id: 2, title: 'React', description: '', specializations: [] },
-						]
-				: path.endsWith('/specializations')
-					? [
-							{ id: 1, title: 'Frontend', slug: 'frontend', description: '' },
-							{ id: 2, title: 'Backend', slug: 'backend', description: '' },
-						]
-					: path.endsWith('/company/public-companies')
+			const rows = path.endsWith('/live-coding/tasks')
+				? Array.from({ length: 18 }, (_, index) => ({
+						id: `task-${index + 1}`,
+						name: `Task ${index + 1}`,
+					})).filter((task) =>
+						task.name.toLowerCase().includes((url.searchParams.get('title') ?? '').toLowerCase()),
+					)
+				: path.endsWith('/skills')
+					? url.searchParams.get('specializations') === '2'
+						? [{ id: 3, title: 'Node.js', description: '', specializations: [] }]
+						: [
+								{ id: 1, title: 'TypeScript', description: '', specializations: [] },
+								{ id: 2, title: 'React', description: '', specializations: [] },
+							]
+					: path.endsWith('/specializations')
 						? [
-								{ id: 'one', title: 'YeaHub', legalName: 'YeaWork' },
-								{ id: 'two', title: 'Example', legalName: 'Example LLC' },
-							].filter((company) =>
-								`${company.title} ${company.legalName}`
-									.toLowerCase()
-									.includes(
-										(
-											url.searchParams.get('titleOrLegalNameOrDescriptionSearch') ?? ''
-										).toLowerCase(),
-									),
-							)
-						: path.endsWith('/topics')
-							? url.searchParams.get('skillIds') === '2'
-								? [{ id: 3, title: 'Маршрутизация' }]
-								: [
-										{ id: 1, title: 'Компоненты' },
-										{ id: 2, title: 'Состояние' },
-									]
-							: path.endsWith('/external-products/resource-types')
-								? [
-										{ code: 'video', description: 'Видео' },
-										{ code: 'book', description: 'Книга' },
-									]
-								: null;
+								{ id: 1, title: 'Frontend', slug: 'frontend', description: '' },
+								{ id: 2, title: 'Backend', slug: 'backend', description: '' },
+							]
+						: path.endsWith('/company/public-companies')
+							? [
+									{ id: 'one', title: 'YeaHub', legalName: 'YeaWork' },
+									{ id: 'two', title: 'Example', legalName: 'Example LLC' },
+								].filter((company) =>
+									`${company.title} ${company.legalName}`
+										.toLowerCase()
+										.includes(
+											(
+												url.searchParams.get('titleOrLegalNameOrDescriptionSearch') ?? ''
+											).toLowerCase(),
+										),
+								)
+							: path.endsWith('/topics')
+								? url.searchParams.get('skillIds') === '2'
+									? [{ id: 3, title: 'Маршрутизация' }]
+									: [
+											{ id: 1, title: 'Компоненты' },
+											{ id: 2, title: 'Состояние' },
+										]
+								: path.endsWith('/external-products/resource-types')
+									? [
+											{ code: 'video', description: 'Видео' },
+											{ code: 'book', description: 'Книга' },
+										]
+									: null;
 			if (rows === null) return Promise.reject(new Error('Storybook blocks non-demo requests'));
 			if (state === 'loading') return new Promise<Response>(() => {});
-			const data = state === 'empty' ? [] : rows;
+			const total = state === 'empty' ? 0 : rows.length;
+			const page = path.endsWith('/live-coding/tasks')
+				? Number(url.searchParams.get('page') ?? '1')
+				: 1;
+			const limit = path.endsWith('/live-coding/tasks')
+				? Number(url.searchParams.get('limit') ?? '10')
+				: 100;
+			const data =
+				state === 'empty'
+					? []
+					: path.endsWith('/live-coding/tasks')
+						? rows.slice((page - 1) * limit, page * limit)
+						: rows;
 			return Promise.resolve(
 				new Response(
 					JSON.stringify(
 						path.endsWith('/external-products/resource-types')
 							? data
-							: { data, page: 1, limit: 100, total: data.length },
+							: { data, page, limit, total },
 					),
 					{
 						status: state === 'error' ? 500 : 200,

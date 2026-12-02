@@ -12,6 +12,8 @@ const config: StorybookConfig = {
 		'../src/entities/company/ui/CompanySelect/*.stories.@(ts|tsx)',
 		'../src/entities/user/ui/UserSelect/*.stories.@(ts|tsx)',
 		'../src/entities/collection/ui/CollectionSelect/*.stories.@(ts|tsx)',
+		'../src/entities/task/ui/ChooseTasksDrawer/*.stories.@(ts|tsx)',
+		'../src/entities/question/ui/ChooseQuestionsDrawer/*.stories.@(ts|tsx)',
 	],
 	addons: ['@storybook/addon-docs', '@storybook/addon-links'],
 	framework: { name: '@storybook/nextjs', options: {} },

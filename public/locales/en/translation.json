@@ -115,6 +115,27 @@
 		"nextMonth": "Next month",
 		"open": "Open calendar"
 	},
+	"questionChooser": {
+		"title": "Questions",
+		"description": "Add questions",
+		"selected": "Selected questions: {count}",
+		"specializationError": "Could not load specialization names",
+		"chooseSpecialization": "Select a specialization",
+		"clearSpecialization": "All specializations",
+		"search": "Search questions",
+		"loading": "Loading questions…",
+		"error": "Could not load questions",
+		"empty": "No questions found"
+	},
+	"taskChooser": {
+		"title": "Tasks",
+		"description": "Add tasks",
+		"selected": "Selected tasks: {count}",
+		"search": "Search tasks",
+		"loading": "Loading tasks…",
+		"error": "Could not load tasks",
+		"empty": "No tasks found"
+	},
 	"selectors": {
 		"selectedLoading": "Loading selected value…",
 		"selectedError": "Could not load the selected value",

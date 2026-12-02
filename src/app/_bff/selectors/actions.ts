@@ -9,3 +9,8 @@ export async function readUsersForSelect(input: unknown) {
 export async function readCollectionsForSelect(input: unknown) {
 	return readSelectorForSession('collections', input);
 }
+
+export async function readQuestionsForSelect(input: unknown) {
+	const { readQuestionsForSelection } = await import('./questions.server');
+	return readQuestionsForSelection(input);
+}
