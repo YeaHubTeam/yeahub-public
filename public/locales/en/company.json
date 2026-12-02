@@ -1,6 +1,7 @@
 {
 	"title": "Company",
 	"select": {
+		"error": "Could not load companies",
 		"choose": "Select a company",
 		"selected": "Selected Companies"
 	}

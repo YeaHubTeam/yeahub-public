@@ -41,3 +41,9 @@ export {
 	OFFER_AGREEMENT_LINK,
 	PRIVACY_POLICY_LINK,
 } from './app';
+export { useUnsavedChangesGuard } from './browser/useUnsavedChangesGuard';
+export type {
+	NavigationAction,
+	UnsavedChangesGuard,
+	UseUnsavedChangesGuardOptions,
+} from './browser/useUnsavedChangesGuard';

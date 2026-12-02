@@ -2,7 +2,19 @@ import type { StorybookConfig } from '@storybook/nextjs';
 import path from 'node:path';
 
 const config: StorybookConfig = {
-	stories: ['./foundations/*.stories.@(ts|tsx)', '../src/shared/ui/**/*.stories.@(ts|tsx)'],
+	stories: [
+		'./foundations/*.stories.@(ts|tsx)',
+		'../src/shared/ui/**/*.stories.@(ts|tsx)',
+		'../src/entities/specialization/ui/SpecializationSelect/*.stories.@(ts|tsx)',
+		'../src/entities/skill/ui/SkillSelect/*.stories.@(ts|tsx)',
+		'../src/entities/topic/ui/TopicSelect/*.stories.@(ts|tsx)',
+		'../src/entities/resource/ui/ResourcesSelect/*.stories.@(ts|tsx)',
+		'../src/entities/company/ui/CompanySelect/*.stories.@(ts|tsx)',
+		'../src/entities/user/ui/UserSelect/*.stories.@(ts|tsx)',
+		'../src/entities/collection/ui/CollectionSelect/*.stories.@(ts|tsx)',
+		'../src/entities/task/ui/ChooseTasksDrawer/*.stories.@(ts|tsx)',
+		'../src/entities/question/ui/ChooseQuestionsDrawer/*.stories.@(ts|tsx)',
+	],
 	addons: ['@storybook/addon-docs', '@storybook/addon-links'],
 	framework: { name: '@storybook/nextjs', options: {} },
 	staticDirs: ['../public', { from: '../src/app/styles/fonts', to: '/src/app/styles/fonts' }],

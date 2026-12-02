@@ -1,0 +1,199 @@
+/* stylelint-disable selector-class-pattern */
+.yh-calendar-block {
+  margin-bottom: auto;
+  height: auto;
+  
+  .react-calendar {
+    margin: auto;
+    border: none;
+    font-family: var(--font-family);
+  }
+  
+  .react-calendar__navigation {
+    margin-bottom: 8px;
+    height: 56px;
+    border-bottom: 1px solid var(--border-color);
+    
+    button {
+      padding-bottom: 23px;
+      color: var(--text-color-bright);
+      font-size: var(--font-size-p-l);
+      
+      &::first-letter {
+        text-transform: capitalize;
+      }
+
+      &:disabled {
+        background-color: var(--background-block);
+      }
+      
+      &:enabled:hover,
+      &:enabled:focus {
+        background-color: var(--background-block);
+      }
+    }
+  }
+
+  .react-calendar__month-view__weekdays {
+    color: var(--text-color-lightest);
+    text-transform: none;
+    font-weight: var(--font-weight-500);
+    font-size: var(--font-size-p-s);
+
+    abbr {
+      text-transform: none;
+      text-decoration: none;
+    }
+  }
+
+  .react-calendar__tile--now {
+    background: var(--background-block);
+    text-transform: none;
+
+    &:enabled:hover,
+    &:enabled:focus {
+      background-color: var(--background-block);
+    }
+
+    abbr {
+      background: var(--background-progress-bar);
+      text-transform: none;
+    }
+  }
+
+  .react-calendar__tile--active {
+    background-color: var(--background-block);
+    text-transform: none;
+
+    &:enabled:hover,
+    &:enabled:focus {
+      background-color: var(--background-block);
+    }
+
+    abbr {
+      background-color: var(--text-color-link-active);
+      color: var(--background-block);
+      text-transform: none;
+    }
+  }
+
+  .react-calendar__tile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+    color: var(--text-color-primary);
+    text-transform: none;
+    font-size: var(--font-size-p-s);
+
+    &:enabled:hover,
+    &:enabled:focus {
+      background-color: var(--background-block);
+    }
+
+    abbr {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 85%;
+      height: 24px;
+      border-radius: 50%;
+      text-transform: none;
+      font-size: var(--font-size-p-m);
+
+      &:hover {
+        background-color: var(--background-progress-bar);
+      }
+    }
+  }
+
+  .react-calendar--selectRange .react-calendar__tile--hover {
+    background-color: var(--background-block);
+
+    abbr {
+      background-color: var(--background-progress-bar);
+    }
+  }
+}
+
+.yh-calendar-trigger {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border-right-color);
+  border-radius: 8px;
+  background-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.yh-calendar-trigger-drawer {
+  position: static;
+  display: inline-flex;
+}
+
+.yh-calendar-trigger:has(button.active) {
+  border: 1px solid var(--button-border-secondary-focus);
+}
+
+
+.yh-calendar-info-wrapper {
+  width: 100%;
+  max-width: 314px;
+}
+
+@media (width < 1280px) {
+  .yh-calendar-trigger-responsive {
+    display: flex;
+  }
+  
+  .yh-calendar-inline-responsive {
+    display: none;
+  }
+}
+
+@media (width < 480px) {
+  .yh-calendar-trigger-responsive {
+    top: 10px;
+  }
+
+  .yh-calendar-block-responsive {
+    width: 320px;
+    min-width: 320px;
+  }
+}
+
+.yh-calendar-block-inline,
+.yh-calendar-block-drawer {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.yh-calendar-drawer {
+  width: 328px;
+}
+
+@media (width <= 480px) {
+  .yh-calendar-drawer {
+    top: var(--header-height);
+    padding-bottom: var(--header-height);
+    width: 100%;
+  }
+
+  .yh-calendar-drawer .yh-calendar-block {
+    width: 100%;
+  }
+}
+
+/* stylelint-disable no-descending-specificity -- focus must remain visible for all calendar button states */
+.yh-calendar-trigger > button:focus-visible,
+.yh-calendar-block .react-calendar button:focus-visible {
+  outline: 2px solid var(--border-focus-purple);
+  outline-offset: 2px;
+}
+/* stylelint-enable no-descending-specificity */

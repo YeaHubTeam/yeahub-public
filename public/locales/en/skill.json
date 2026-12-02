@@ -1,5 +1,8 @@
 {
 	"select": {
-		"choose": "Select skills from the list"
+		"choose": "Select skills from the list",
+		"empty": "No skills available",
+		"selected": "Selected skills",
+		"error": "Could not load skills"
 	}
 }

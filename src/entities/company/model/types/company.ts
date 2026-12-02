@@ -16,5 +16,6 @@ export interface Company {
 export type GetCompaniesParamsRequest = {
 	page?: number;
 	limit?: number;
+	titleOrLegalNameOrDescriptionSearch?: string;
 };
 export type GetCompaniesResponse = Response<Company[]>;

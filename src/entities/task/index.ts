@@ -21,3 +21,6 @@ export { useTaskCategories } from './model/hooks/useTaskCategories';
 export { TaskDifficultyChip } from './ui/TaskDifficultyChip/TaskDifficultyChip';
 export { taskCategories } from './model/constants/task';
 export { CompaniesFilterSection } from './ui/CompaniesFilterSection/CompaniesFilterSection';
+export { ChooseTasksDrawer } from './ui/ChooseTasksDrawer/ChooseTasksDrawer';
+export type { ChooseTasksDrawerProps, TaskData } from './ui/ChooseTasksDrawer/ChooseTasksDrawer';
+export { ChooseTasksDrawerSkeleton } from './ui/ChooseTasksDrawer/ChooseTasksDrawer.skeleton';

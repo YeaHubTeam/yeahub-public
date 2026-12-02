@@ -105,9 +105,72 @@
 		"yesterday": "Yesterday"
 	},
 	"delete": "Delete",
+	"remove": { "selected": "Delete selected" },
 	"reset": "Reset",
 	"total": {
 		"questions": "Total questions"
+	},
+	"calendar": {
+		"previousMonth": "Previous month",
+		"nextMonth": "Next month",
+		"open": "Open calendar"
+	},
+	"questionChooser": {
+		"title": "Questions",
+		"description": "Add questions",
+		"selected": "Selected questions: {count}",
+		"specializationError": "Could not load specialization names",
+		"chooseSpecialization": "Select a specialization",
+		"clearSpecialization": "All specializations",
+		"search": "Search questions",
+		"loading": "Loading questions…",
+		"error": "Could not load questions",
+		"empty": "No questions found"
+	},
+	"taskChooser": {
+		"title": "Tasks",
+		"description": "Add tasks",
+		"selected": "Selected tasks: {count}",
+		"search": "Search tasks",
+		"loading": "Loading tasks…",
+		"error": "Could not load tasks",
+		"empty": "No tasks found"
+	},
+	"selectors": {
+		"selectedLoading": "Loading selected value…",
+		"selectedError": "Could not load the selected value",
+		"users": { "title": "User", "placeholder": "Select a user" },
+		"collections": { "title": "Collection", "placeholder": "Select a collection" },
+		"empty": "No results",
+		"error": "Could not load data",
+		"resources": {
+			"choose": "Choose resource type",
+			"empty": "No types available",
+			"selected": "Selected types",
+			"error": "Could not load resource types",
+			"types": {
+				"video": "Video",
+				"podcast": "Podcast",
+				"channel": "Channel",
+				"course": "Course",
+				"article": "Article",
+				"book": "Book",
+				"guide": "Guide",
+				"roadmap": "Roadmap",
+				"trainer": "Trainer",
+				"game": "Game",
+				"repository": "Repository",
+				"chat": "Chat",
+				"tool": "Tool",
+				"documentation": "Documentation"
+			}
+		},
+		"topic": {
+			"choose": "Choose topics",
+			"empty": "No topics available",
+			"selected": "Selected topics",
+			"error": "Could not load topics"
+		}
 	},
 	"modal": {
 		"block": {
