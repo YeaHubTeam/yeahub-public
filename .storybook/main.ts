@@ -2,7 +2,7 @@ import type { StorybookConfig } from '@storybook/nextjs';
 import path from 'node:path';
 
 const config: StorybookConfig = {
-	stories: ['../src/shared/ui/**/*.stories.@(ts|tsx)'],
+	stories: ['./foundations/*.stories.@(ts|tsx)', '../src/shared/ui/**/*.stories.@(ts|tsx)'],
 	addons: ['@storybook/addon-docs', '@storybook/addon-links'],
 	framework: { name: '@storybook/nextjs', options: {} },
 	staticDirs: ['../public'],
