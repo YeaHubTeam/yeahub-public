@@ -116,6 +116,12 @@
 		"open": "Open calendar"
 	},
 	"selectors": {
+		"selectedLoading": "Loading selected value…",
+		"selectedError": "Could not load the selected value",
+		"users": { "title": "User", "placeholder": "Select a user" },
+		"collections": { "title": "Collection", "placeholder": "Select a collection" },
+		"empty": "No results",
+		"error": "Could not load data",
 		"resources": {
 			"choose": "Choose resource type",
 			"empty": "No types available",

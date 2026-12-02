@@ -104,3 +104,33 @@ export const SelectorFixtures = ({
 	}, [state]);
 	return ready ? children : null;
 };
+
+// Local Server Action substitute: never consults fetch, cookies or the session.
+export const makeProtectedSelectorFixture = (
+	kind: 'users' | 'collections',
+	state: FixtureState = 'ready',
+) => {
+	const rows =
+		kind === 'users'
+			? [
+					{ id: '550e8400-e29b-41d4-a716-446655440000', label: 'Alice' },
+					{ id: '550e8400-e29b-41d4-a716-446655440001', label: 'Bob' },
+				]
+			: [
+					{ id: '1', label: 'Frontend' },
+					{ id: '2', label: 'Backend' },
+				];
+	return (input: { id: string } | { search: string }) => {
+		if (state === 'loading') return new Promise<never>(() => {});
+		if (state === 'error') return Promise.resolve({ status: 'error' as const });
+		const items =
+			state === 'empty'
+				? []
+				: rows.filter((row) =>
+						'id' in input
+							? row.id === input.id
+							: row.label.toLowerCase().includes(input.search.toLowerCase()),
+					);
+		return Promise.resolve({ status: 'success' as const, items });
+	};
+};

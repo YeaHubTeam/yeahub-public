@@ -10,6 +10,8 @@ const config: StorybookConfig = {
 		'../src/entities/topic/ui/TopicSelect/*.stories.@(ts|tsx)',
 		'../src/entities/resource/ui/ResourcesSelect/*.stories.@(ts|tsx)',
 		'../src/entities/company/ui/CompanySelect/*.stories.@(ts|tsx)',
+		'../src/entities/user/ui/UserSelect/*.stories.@(ts|tsx)',
+		'../src/entities/collection/ui/CollectionSelect/*.stories.@(ts|tsx)',
 	],
 	addons: ['@storybook/addon-docs', '@storybook/addon-links'],
 	framework: { name: '@storybook/nextjs', options: {} },
