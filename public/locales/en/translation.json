@@ -105,6 +105,7 @@
 		"yesterday": "Yesterday"
 	},
 	"delete": "Delete",
+	"remove": { "selected": "Delete selected" },
 	"reset": "Reset",
 	"total": {
 		"questions": "Total questions"
