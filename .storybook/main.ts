@@ -5,6 +5,7 @@ const config: StorybookConfig = {
 	stories: [
 		'./foundations/*.stories.@(ts|tsx)',
 		'../src/shared/ui/**/*.stories.@(ts|tsx)',
+		'../src/widgets/ManagementLayout/**/*.stories.@(ts|tsx)',
 		'../src/entities/specialization/ui/SpecializationSelect/*.stories.@(ts|tsx)',
 		'../src/entities/skill/ui/SkillSelect/*.stories.@(ts|tsx)',
 		'../src/entities/topic/ui/TopicSelect/*.stories.@(ts|tsx)',
