@@ -24,6 +24,7 @@ export interface DropdownProps
 	inputValue?: string;
 	onChangeValue?: (value: string) => void;
 	onChangeFilterValue?: () => void;
+	filterOptions?: boolean;
 }
 
 export const Dropdown = ({
@@ -43,6 +44,7 @@ export const Dropdown = ({
 	inputValue,
 	onChangeValue,
 	onChangeFilterValue,
+	filterOptions = true,
 	...otherProps
 }: DropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -102,7 +104,7 @@ export const Dropdown = ({
 	};
 
 	const filteredChildren = useMemo(() => {
-		if (!isInput || !inputValue) {
+		if (!filterOptions || !isInput || !inputValue) {
 			return children;
 		}
 
@@ -117,7 +119,7 @@ export const Dropdown = ({
 
 			return matchesSearch ? child : null;
 		})?.filter(Boolean);
-	}, [children, inputValue, isInput]);
+	}, [children, inputValue, isInput, filterOptions]);
 
 	return (
 		<div

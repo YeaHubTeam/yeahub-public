@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 
+import classNames from 'classnames';
+
 import { Chip } from '@/shared/ui/Chip';
 import { Dropdown, Option } from '@/shared/ui/Dropdown';
 import { Text } from '@/shared/ui/Text';
@@ -15,7 +17,7 @@ type SelectWithChipsProps<T, U> = Omit<
 > & {
 	title?: string;
 	placeholder?: string;
-	prefix?: string;
+	prefix?: React.ReactNode;
 	itemsDictionary?: Record<number | string, T>;
 	options: { label: string; value: string }[];
 	selectedItems?: U[];
@@ -33,6 +35,8 @@ export const SelectWithChips = <
 	U extends number | string,
 >({
 	title,
+	className,
+	prefix,
 	options,
 	onChange,
 	placeholder,
@@ -43,17 +47,24 @@ export const SelectWithChips = <
 	inputValue,
 	isInput,
 	onChangeValue,
+	filterOptions,
+	'aria-busy': ariaBusy,
 	dataTestId = selectWithChipsTestIds.selectWithChips,
 }: SelectWithChipsProps<T, U>) => {
 	return (
-		<div data-testid={dataTestId} className={styles.wrapper}>
+		<div data-testid={dataTestId} className={classNames(styles.wrapper, className)}>
 			<Dropdown
+				aria-busy={ariaBusy}
+				filterOptions={filterOptions}
+				prefix={prefix}
 				isInput={isInput}
 				inputValue={inputValue}
 				onChangeValue={onChangeValue}
 				label={placeholder}
 				disabled={disabled}
-				onSelect={(val) => onChange(String(val))}
+				onSelect={(val) => {
+					if (!disabled) onChange(String(val));
+				}}
 			>
 				{options.map((option) => (
 					<Option value={option.value} label={option.label} key={option.label} />
@@ -82,7 +93,7 @@ export const SelectWithChips = <
 									}
 									label={item?.title}
 									theme="primary"
-									onDelete={handleDeleteItem(id)}
+									onDelete={disabled ? () => {} : handleDeleteItem(id)}
 									disabled={disabled}
 									active
 									data-testid="chip"

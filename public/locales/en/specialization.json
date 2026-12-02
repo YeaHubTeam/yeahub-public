@@ -6,6 +6,7 @@
 	},
 	"select": {
 		"choose": "Select specialization from the list",
+		"error": "Could not load specializations",
 		"empty": "No options available",
 		"selected": "Selected specializations"
 	},

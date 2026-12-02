@@ -1,0 +1,106 @@
+import { type ReactNode, useEffect, useState } from 'react';
+
+export type FixtureState = 'ready' | 'empty' | 'error' | 'loading';
+const entries: { token: object; fetcher: typeof fetch }[] = [];
+let originalFetch: typeof fetch | undefined;
+const dispatch: typeof fetch = (input, init) => {
+	const current = entries[entries.length - 1];
+	return current ? current.fetcher(input, init) : Promise.reject(new Error('No selector fixture'));
+};
+const install = (fetcher: typeof fetch) => {
+	if (!entries.length) originalFetch = window.fetch;
+	const entry = { token: {}, fetcher };
+	entries.push(entry);
+	window.fetch = dispatch;
+	return () => {
+		const index = entries.findIndex((item) => item.token === entry.token);
+		if (index !== -1) entries.splice(index, 1);
+		if (!entries.length) {
+			if (window.fetch === dispatch) {
+				if (originalFetch) window.fetch = originalFetch;
+				else Reflect.deleteProperty(window, 'fetch');
+			}
+			originalFetch = undefined;
+		}
+	};
+};
+export const SelectorFixtures = ({
+	children,
+	state = 'ready',
+}: {
+	children: ReactNode;
+	state?: FixtureState;
+}) => {
+	const [ready, setReady] = useState(false);
+	useEffect(() => {
+		const fake: typeof fetch = (input) => {
+			const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+			const url = new URL(raw, window.location.href);
+			const path = url.pathname;
+			const rows = path.endsWith('/skills')
+				? url.searchParams.get('specializations') === '2'
+					? [{ id: 3, title: 'Node.js', description: '', specializations: [] }]
+					: [
+							{ id: 1, title: 'TypeScript', description: '', specializations: [] },
+							{ id: 2, title: 'React', description: '', specializations: [] },
+						]
+				: path.endsWith('/specializations')
+					? [
+							{ id: 1, title: 'Frontend', slug: 'frontend', description: '' },
+							{ id: 2, title: 'Backend', slug: 'backend', description: '' },
+						]
+					: path.endsWith('/company/public-companies')
+						? [
+								{ id: 'one', title: 'YeaHub', legalName: 'YeaWork' },
+								{ id: 'two', title: 'Example', legalName: 'Example LLC' },
+							].filter((company) =>
+								`${company.title} ${company.legalName}`
+									.toLowerCase()
+									.includes(
+										(
+											url.searchParams.get('titleOrLegalNameOrDescriptionSearch') ?? ''
+										).toLowerCase(),
+									),
+							)
+						: path.endsWith('/topics')
+							? url.searchParams.get('skillIds') === '2'
+								? [{ id: 3, title: 'Маршрутизация' }]
+								: [
+										{ id: 1, title: 'Компоненты' },
+										{ id: 2, title: 'Состояние' },
+									]
+							: path.endsWith('/external-products/resource-types')
+								? [
+										{ code: 'video', description: 'Видео' },
+										{ code: 'book', description: 'Книга' },
+									]
+								: null;
+			if (rows === null) return Promise.reject(new Error('Storybook blocks non-demo requests'));
+			if (state === 'loading') return new Promise<Response>(() => {});
+			const data = state === 'empty' ? [] : rows;
+			return Promise.resolve(
+				new Response(
+					JSON.stringify(
+						path.endsWith('/external-products/resource-types')
+							? data
+							: { data, page: 1, limit: 100, total: data.length },
+					),
+					{
+						status: state === 'error' ? 500 : 200,
+						headers: { 'Content-Type': 'application/json' },
+					},
+				),
+			);
+		};
+		const uninstall = install(fake);
+		let active = true;
+		queueMicrotask(() => {
+			if (active) setReady(true);
+		});
+		return () => {
+			active = false;
+			uninstall();
+		};
+	}, [state]);
+	return ready ? children : null;
+};

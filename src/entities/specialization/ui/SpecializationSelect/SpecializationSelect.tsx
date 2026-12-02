@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Specializations, i18Namespace } from '@/shared/config';
 import { Dropdown, Option } from '@/shared/ui/Dropdown';
 import { SelectWithChips } from '@/shared/ui/SelectWithChips';
+import { Text } from '@/shared/ui/Text';
 
 import { getSpecializations } from '../../api/getSpecializations';
 import type { Specialization } from '../../model/types/specialization';
@@ -19,6 +20,7 @@ export type SpecializationSelectProps = Omit<
 	onChange: (value: number[] | number) => void;
 	hasMultiple?: boolean;
 	disabled?: boolean;
+	selectedSpecializationItems?: number[];
 };
 
 export const SpecializationSelect = ({
@@ -26,6 +28,7 @@ export const SpecializationSelect = ({
 	value,
 	hasMultiple,
 	disabled,
+	selectedSpecializationItems,
 	prefix,
 	className,
 }: SpecializationSelectProps) => {
@@ -34,23 +37,31 @@ export const SpecializationSelect = ({
 		null,
 	);
 	const [isLoading, setIsLoading] = useState(false);
+	const [error, setError] = useState(false);
 
 	const [selectedSpecializations, setSelectedSpecializations] = useState<number[]>(
 		Array.isArray(value) ? value : value !== undefined ? [value] : [],
 	);
+	const currentSelection = selectedSpecializationItems ?? selectedSpecializations;
 
 	useEffect(() => {
+		let active = true;
 		const loadSpecializations = async () => {
 			setIsLoading(true);
 			try {
 				const result = await getSpecializations({ limit: 100 });
-				setSpecializationsData(result);
+				if (active) setSpecializationsData(result);
+			} catch {
+				if (active) setError(true);
 			} finally {
-				setIsLoading(false);
+				if (active) setIsLoading(false);
 			}
 		};
 
 		void loadSpecializations();
+		return () => {
+			active = false;
+		};
 	}, []);
 
 	const handleChange = (newValue: string | undefined) => {
@@ -58,19 +69,19 @@ export const SpecializationSelect = ({
 		const numValue = +newValue;
 
 		if (hasMultiple) {
-			const updates = [...selectedSpecializations, numValue];
-			setSelectedSpecializations(updates);
+			const updates = [...currentSelection, numValue];
+			if (!selectedSpecializationItems) setSelectedSpecializations(updates);
 			onChange(updates);
 		} else {
-			setSelectedSpecializations([numValue]);
+			if (!selectedSpecializationItems) setSelectedSpecializations([numValue]);
 			onChange(numValue);
 		}
 	};
 
 	const handleDeleteSpecialization = (id: number) => () => {
 		if (disabled) return;
-		const updates = selectedSpecializations.filter((specializationId) => specializationId !== id);
-		setSelectedSpecializations(updates);
+		const updates = currentSelection.filter((specializationId) => specializationId !== id);
+		if (!selectedSpecializationItems) setSelectedSpecializations(updates);
 		onChange(updates);
 	};
 
@@ -84,7 +95,7 @@ export const SpecializationSelect = ({
 					value: specialization.id.toString(),
 					limit: 100,
 				}))
-				.filter((specialization) => !selectedSpecializations?.includes(+specialization.value));
+				.filter((specialization) => !currentSelection.includes(+specialization.value));
 		} else {
 			return data.map((specialization) => ({
 				label: specialization.title,
@@ -92,7 +103,7 @@ export const SpecializationSelect = ({
 				limit: 100,
 			}));
 		}
-	}, [selectedSpecializations, specializationsData, hasMultiple]);
+	}, [currentSelection, specializationsData, hasMultiple]);
 
 	const specializationsDictionary = useMemo(() => {
 		const emptySpecialization: Specialization = {
@@ -104,14 +115,20 @@ export const SpecializationSelect = ({
 		};
 
 		const data = specializationsData?.data || [];
+		const selectedIds = [...currentSelection, ...(Array.isArray(value) ? value : [value])];
+		const selectedFallbacks = Object.fromEntries(
+			selectedIds
+				.filter((id) => id !== 0)
+				.map((id) => [id, { id, title: String(id), slug: '', imageSrc: null, description: '' }]),
+		);
 		return data.reduce(
 			(acc, specialization) => {
 				acc[specialization.id] = specialization;
 				return acc;
 			},
-			{ 0: emptySpecialization } as Record<number, Specialization>,
+			{ ...selectedFallbacks, 0: emptySpecialization } as Record<number, Specialization>,
 		);
-	}, [specializationsData, t]);
+	}, [specializationsData, t, currentSelection, value]);
 
 	if (isLoading) {
 		return (
@@ -120,6 +137,13 @@ export const SpecializationSelect = ({
 			</div>
 		);
 	}
+
+	if (error)
+		return (
+			<div role="alert">
+				<Text variant="body3">{t('select.error')}</Text>
+			</div>
+		);
 
 	if (!hasMultiple) {
 		return (
@@ -145,7 +169,7 @@ export const SpecializationSelect = ({
 			title={t(Specializations.SELECT_SELECTED)}
 			options={options}
 			onChange={handleChange}
-			selectedItems={selectedSpecializations}
+			selectedItems={currentSelection}
 			handleDeleteItem={handleDeleteSpecialization}
 			itemsDictionary={specializationsDictionary}
 			placeholder={

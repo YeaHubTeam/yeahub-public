@@ -115,6 +115,36 @@
 		"nextMonth": "Next month",
 		"open": "Open calendar"
 	},
+	"selectors": {
+		"resources": {
+			"choose": "Choose resource type",
+			"empty": "No types available",
+			"selected": "Selected types",
+			"error": "Could not load resource types",
+			"types": {
+				"video": "Video",
+				"podcast": "Podcast",
+				"channel": "Channel",
+				"course": "Course",
+				"article": "Article",
+				"book": "Book",
+				"guide": "Guide",
+				"roadmap": "Roadmap",
+				"trainer": "Trainer",
+				"game": "Game",
+				"repository": "Repository",
+				"chat": "Chat",
+				"tool": "Tool",
+				"documentation": "Documentation"
+			}
+		},
+		"topic": {
+			"choose": "Choose topics",
+			"empty": "No topics available",
+			"selected": "Selected topics",
+			"error": "Could not load topics"
+		}
+	},
 	"modal": {
 		"block": {
 			"title": "Confirm action",

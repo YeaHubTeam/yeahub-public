@@ -18,3 +18,5 @@ export { SpecializationsListFieldSkeleton } from './ui/SpecializationsListField/
 export { SpecializationsList } from './ui/SpecializationsList/SpecializationsList';
 export { SpecializationSelect } from './ui/SpecializationSelect/SpecializationSelect';
 export { SpecializationGuruInfo } from './ui/SpecializationGuruInfo/SpecializationGuruInfo';
+
+export type { SpecializationSelectProps } from './ui/SpecializationSelect/SpecializationSelect';
