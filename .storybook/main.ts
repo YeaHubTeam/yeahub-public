@@ -5,7 +5,7 @@ const config: StorybookConfig = {
 	stories: ['./foundations/*.stories.@(ts|tsx)', '../src/shared/ui/**/*.stories.@(ts|tsx)'],
 	addons: ['@storybook/addon-docs', '@storybook/addon-links'],
 	framework: { name: '@storybook/nextjs', options: {} },
-	staticDirs: ['../public'],
+	staticDirs: ['../public', { from: '../src/app/styles/fonts', to: '/src/app/styles/fonts' }],
 	core: { disableTelemetry: true },
 	webpackFinal: (webpackConfig) => {
 		webpackConfig.resolve = webpackConfig.resolve || {};

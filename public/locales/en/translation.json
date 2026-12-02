@@ -1,4 +1,5 @@
 {
+	"counter": { "decrease": "Decrease", "increase": "Increase" },
 	"toast": {
 		"title": { "success": "Success!", "warning": "Warning!", "error": "Error!" },
 		"close": "Close notification"

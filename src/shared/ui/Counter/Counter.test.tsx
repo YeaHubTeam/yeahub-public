@@ -7,6 +7,8 @@ import userEvent from '@testing-library/user-event';
 import { Counter, CounterProps } from './Counter';
 import { counterTestIds } from './constants';
 
+jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+
 describe('Counter', () => {
 	const user = userEvent.setup();
 	const onChange = jest.fn();
@@ -52,7 +54,6 @@ describe('Counter', () => {
 
 			expect(iconMinus).toHaveAttribute('width', '20');
 			expect(iconMinus).toHaveAttribute('height', '20');
-			expect(iconMinus).toHaveClass('clickable');
 			expect(iconMinus).toHaveAttribute('style', expect.stringContaining('--color-purple-700'));
 			expect(iconMinus).toHaveAttribute('data-testid', 'Counter_IconMinus');
 		});
@@ -63,7 +64,6 @@ describe('Counter', () => {
 
 			expect(iconPlus).toHaveAttribute('width', '20');
 			expect(iconPlus).toHaveAttribute('height', '20');
-			expect(iconPlus).toHaveClass('clickable');
 			expect(iconPlus).toHaveAttribute('style', expect.stringContaining('--color-purple-700'));
 			expect(iconPlus).toHaveAttribute('data-testid', 'Counter_IconPlus');
 		});
@@ -157,4 +157,24 @@ describe('Counter', () => {
 			expect(counterValue).toHaveTextContent('1');
 		});
 	});
+});
+
+test('keyboard controls do not submit their parent form', async () => {
+	const user = userEvent.setup();
+	const submit = jest.fn((event: React.FormEvent) => event.preventDefault());
+	const change = jest.fn();
+	renderComponent(
+		<form onSubmit={submit}>
+			<Counter count={2} onChange={change} maxCount={3} />
+		</form>,
+	);
+	await user.tab();
+	expect(screen.getByRole('button', { name: 'counter.decrease' })).toHaveFocus();
+	await user.keyboard('{Enter}');
+	expect(change).toHaveBeenLastCalledWith(1);
+	await user.tab();
+	expect(screen.getByRole('button', { name: 'counter.increase' })).toHaveFocus();
+	await user.keyboard(' ');
+	expect(change).toHaveBeenLastCalledWith(3);
+	expect(submit).not.toHaveBeenCalled();
 });

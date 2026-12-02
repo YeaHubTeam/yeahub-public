@@ -1,4 +1,5 @@
 {
+	"counter": { "decrease": "Уменьшить", "increase": "Увеличить" },
 	"sort": {
 		"title": "Сортировка",
 		"ascending": "Возрастанию",

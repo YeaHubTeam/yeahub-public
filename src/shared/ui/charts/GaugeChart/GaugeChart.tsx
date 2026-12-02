@@ -46,12 +46,18 @@ export const GaugeChart = ({
 }: GaugeChartProps) => {
 	const t = useTranslations(i18Namespace.interviewStatistics);
 	const passedQuestionsPercent =
-		percent !== undefined ? percent : Math.round((learned! / total!) * 100);
+		percent !== undefined
+			? percent
+			: total === 0 && learned === 0
+				? 0
+				: Math.round((learned! / total!) * 100);
 
 	const radius = size / 2;
 	const circleRadius = radius - strokeWidth / 2;
 	const circumference = 2 * Math.PI * circleRadius;
-	const progressOffset = circumference - (passedQuestionsPercent / 100) * circumference;
+	const progressOffset =
+		circumference -
+		(Number.isFinite(passedQuestionsPercent) ? passedQuestionsPercent / 100 : 0) * circumference;
 
 	return (
 		<Flex

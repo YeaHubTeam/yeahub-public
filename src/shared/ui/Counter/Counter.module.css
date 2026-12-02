@@ -18,3 +18,16 @@
     font-size: var(--font-size-p-s);
   }
 }
+
+.button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--border-focus-purple);
+  outline-offset: 2px;
+}

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { Icon } from '@/shared/ui/Icon';
 
 import styles from './Counter.module.css';
@@ -12,6 +14,7 @@ export interface CounterProps {
 }
 
 export const Counter = ({ count, onChange, maxCount }: CounterProps) => {
+	const t = useTranslations('translation');
 	const handleIncreaseCount = () => {
 		if (!maxCount || count < maxCount) {
 			const newValue = count + 1;
@@ -26,23 +29,37 @@ export const Counter = ({ count, onChange, maxCount }: CounterProps) => {
 
 	return (
 		<div data-testid={counterTestIds.counter} className={styles.wrapper}>
-			<Icon
-				icon="minus"
+			<button
+				type="button"
+				className={styles.button}
+				aria-label={t('counter.decrease')}
 				onClick={handleDecreaseCount}
-				color="purple-700"
-				size={20}
-				dataTestId={counterTestIds.counterIconMinus}
-			/>
+			>
+				<Icon
+					icon="minus"
+					color="purple-700"
+					size={20}
+					dataTestId={counterTestIds.counterIconMinus}
+					aria-hidden
+				/>
+			</button>
 			<div data-testid={counterTestIds.counterValue} className={styles.count}>
 				{count}
 			</div>
-			<Icon
-				icon="plus"
+			<button
+				type="button"
+				className={styles.button}
+				aria-label={t('counter.increase')}
 				onClick={handleIncreaseCount}
-				color="purple-700"
-				size={20}
-				dataTestId={counterTestIds.counterIconPlus}
-			/>
+			>
+				<Icon
+					icon="plus"
+					color="purple-700"
+					size={20}
+					dataTestId={counterTestIds.counterIconPlus}
+					aria-hidden
+				/>
+			</button>
 		</div>
 	);
 };
