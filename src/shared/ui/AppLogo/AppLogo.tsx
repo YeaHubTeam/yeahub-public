@@ -1,17 +1,13 @@
 import React from 'react';
 
-import Image from 'next/image';
-
 import classNames from 'classnames';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { LogoText } from '@/shared/assets';
-import { logoDark } from '@/shared/assets';
-import { logoLight } from '@/shared/assets';
 import { Header, i18Namespace } from '@/shared/config';
 import { Link } from '@/shared/config/navigation';
 
 import styles from './AppLogo.module.css';
+import { AppLogoContent } from './AppLogoContent';
 
 export interface AppLogoProps {
 	navigateTo?: string;
@@ -35,32 +31,14 @@ export const AppLogo = async ({
 
 	const targetHref = disabled ? '#' : (navigateTo ?? '/');
 
-	const logoSrc = logoType === 'dark' ? logoDark : logoLight;
-
 	const content = (
-		<>
-			{!navigationFooter && (
-				<Image
-					className={styles.logo}
-					data-testid="AppLogo_Img"
-					src={logoSrc}
-					alt={t(Header.LOGO_ALT, { default: 'Yeahub logo' })}
-					width={33}
-					height={33}
-					unoptimized
-					priority
-				/>
-			)}
-			{(!isOpen || navigationFooter) && (
-				<LogoText
-					className={classNames(
-						styles['logo-text'],
-						{ [styles['logo-text-header']]: !navigationFooter },
-						fill && styles[fill],
-					)}
-				/>
-			)}
-		</>
+		<AppLogoContent
+			alt={t(Header.LOGO_ALT, { default: 'Yeahub logo' })}
+			logoType={logoType}
+			navigationFooter={navigationFooter}
+			fill={fill}
+			isOpen={isOpen}
+		/>
 	);
 
 	if (disabled) {
