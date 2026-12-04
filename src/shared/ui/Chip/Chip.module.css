@@ -97,3 +97,19 @@
 		color: var(--color-white-900);
 	}
 }
+
+.chip-wrapper.chip-active-inverse {
+	border-color: var(--color-purple-700);
+	background-color: var(--color-purple-700);
+	color: var(--color-white-900);
+}
+
+.chip-delete-button {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.chip-wrapper.chip-active-inverse .chip-label {
+	color: inherit;
+}

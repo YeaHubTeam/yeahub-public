@@ -12,6 +12,7 @@ export const IconButtonSkeleton = ({
 	form = 'square',
 	destructive = false,
 	className,
+	style,
 	...otherProps
 }: Omit<ButtonProps, 'icon'>) => {
 	return (
@@ -25,7 +26,7 @@ export const IconButtonSkeleton = ({
 				className,
 			)}
 			{...otherProps}
-			style={{ border: 'none' }}
+			style={{ ...style, border: 'none' }}
 		/>
 	);
 };

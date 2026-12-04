@@ -2,14 +2,13 @@
 
 import { useCallback, useState } from 'react';
 
-import MonacoEditor from '@monaco-editor/react';
-
 import { ProgrammingLanguage, ProgrammingLanguageSelect } from '@/entities/programmingLanguage';
 import { TaskStructure } from '@/entities/task';
 import { Card } from '@/shared/ui/Card';
 import { Flex } from '@/shared/ui/Flex';
 import { Icon } from '@/shared/ui/Icon';
 import { IconButton } from '@/shared/ui/IconButton';
+import { MonacoEditor } from '@/shared/ui/MonacoEditor';
 
 import styles from './TaskEditor.module.css';
 
@@ -67,7 +66,7 @@ export const TaskEditor = ({ supportedLanguages, taskStructures }: TaskEditorPro
 						height={'100%'}
 						width={'100%'}
 						className={styles.editorItem}
-						defaultLanguage={currentLanguage?.monacoLangId}
+						language={currentLanguage?.monacoLangId}
 						onChange={(value) => setCode(value || '')}
 						theme="vs-light"
 						value={code || ''}

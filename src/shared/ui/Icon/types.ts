@@ -1,6 +1,13 @@
 export type IconSize = 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 32 | 34 | 36 | 38 | 40;
 
 export type IconName =
+	| 'arrowsCounterClockwise'
+	| 'burgerAndCross'
+	| 'cross'
+	| 'squareSortVertical'
+	| 'x'
+	| 'questions'
+	| 'referralsIcon'
 	| 'arrowRight'
 	| 'arrowRightUp'
 	| 'arrowLeft'
@@ -99,5 +106,6 @@ export type IconName =
 	| 'refferals'
 	| 'successCircle'
 	| 'errorCircle'
+	| 'lamp'
 	| 'lightBulb';
 export type IconComponent = React.FunctionComponent<React.SVGAttributes<SVGElement>>;

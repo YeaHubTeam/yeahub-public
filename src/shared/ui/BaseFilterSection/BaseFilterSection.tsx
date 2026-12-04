@@ -1,8 +1,10 @@
 'use client';
 
-import { Key } from 'react';
+import { Fragment, Key, ReactNode, isValidElement } from 'react';
 
 import Image from 'next/image';
+
+import classNames from 'classnames';
 
 import { Flex } from '@/shared/ui/Flex';
 import { Text } from '@/shared/ui/Text';
@@ -22,16 +24,24 @@ export type BaseFilterItem<T> = {
 	tooltip?: string;
 	iconName?: IconName;
 };
-
+export type BaseFilterSectionRenderItemArgs<T> = {
+	item: BaseFilterItem<T>;
+	onClick?: () => void;
+	disabled: boolean;
+	active: boolean;
+};
 export interface BaseFilterSectionProps<T> {
 	title: string;
 	data: BaseFilterItem<T>[];
-	onClick: (id: T) => void;
+	onClick?: (id: T) => void;
 	disabled?: boolean;
 	variant?: 'accent' | 'base';
 	colorVariant?: StatusChipVariant;
+	renderItem?: (args: BaseFilterSectionRenderItemArgs<T>) => ReactNode;
+	isAllActive?: boolean;
+	imageSize?: 20 | 36;
+	chipClassName?: string;
 }
-
 export const BaseFilterSection = <T,>({
 	title,
 	data,
@@ -39,57 +49,73 @@ export const BaseFilterSection = <T,>({
 	disabled = false,
 	variant = 'base',
 	colorVariant,
-}: BaseFilterSectionProps<T>) => {
-	const onHandleClick = (id: T) => () => {
-		onClick(id);
-	};
-	const isAccent = variant === 'accent';
-
-	return (
-		<Flex direction="column" gap="8" style={{ maxWidth: 'max-content' }}>
-			<Text variant="body2" color="black-700">
-				{title}
-			</Text>
-			<Flex className={styles.list} wrap="wrap" gap="8">
-				{data &&
-					data.map((item) => (
-						<Tooltip title={item.tooltip} key={item?.id as Key}>
-							{isAccent ? (
-								<StatusChip
-									size="medium"
-									status={{ variant: colorVariant || 'purple', text: item.title }}
-									onClick={onHandleClick(item.id)}
-									isActive={!disabled && item.active}
-								/>
-							) : (
-								<Chip
-									className={styles.chip}
-									label={item.title}
-									theme="primary"
-									prefix={
-										item.iconName ? (
-											<Icon icon={item.iconName} size={20} color="black-700" />
-										) : (
-											item.imageSrc && (
-												<Image
-													width={20}
-													height={20}
-													style={{ width: 20, height: 20 }}
-													src={item.imageSrc}
-													alt={item.title}
-													loading="lazy"
-												/>
-											)
-										)
-									}
-									onClick={onHandleClick(item.id)}
-									active={!disabled && item.active}
-									disabled={disabled || item.disabled}
-								/>
-							)}
-						</Tooltip>
-					))}
-			</Flex>
+	renderItem,
+	isAllActive,
+	imageSize = 20,
+	chipClassName,
+}: BaseFilterSectionProps<T>) => (
+	<Flex direction="column" gap="8" style={{ maxWidth: 'max-content' }}>
+		<Text variant="body2" color="black-700">
+			{title}
+		</Text>
+		<Flex className={styles.list} wrap="wrap" gap="8">
+			{data?.map((item) => {
+				const blocked = disabled || !!item.disabled;
+				const active = !!((!blocked && item.active) || isAllActive);
+				const click = onClick
+					? () => {
+							if (!blocked) onClick(item.id);
+						}
+					: undefined;
+				const prefix = item.iconName ? (
+					<Icon icon={item.iconName} size={imageSize} color="black-700" />
+				) : item.imageSrc ? (
+					<Image
+						width={imageSize}
+						height={imageSize}
+						style={{ width: imageSize, height: imageSize }}
+						src={item.imageSrc}
+						alt={item.title}
+						loading="lazy"
+					/>
+				) : undefined;
+				const content = renderItem ? (
+					renderItem({ item, onClick: click, disabled: blocked, active })
+				) : variant === 'accent' ? (
+					<StatusChip
+						size="medium"
+						status={{ variant: colorVariant || 'purple', text: item.title }}
+						onClick={click}
+						isActive={active}
+						disabled={blocked}
+					/>
+				) : (
+					<Chip
+						className={classNames(styles.chip, chipClassName)}
+						label={item.title}
+						theme="primary"
+						prefix={prefix}
+						onClick={click}
+						nonInteractive={blocked || !onClick}
+						active={active}
+						disabled={blocked}
+						aria-pressed={onClick && !blocked ? active : undefined}
+					/>
+				);
+				return (
+					<Tooltip title={item.tooltip} key={item.id as Key}>
+						{blocked && item.tooltip ? (
+							<span tabIndex={0} aria-label={`${item.title}: ${item.tooltip}`}>
+								<span inert>{content}</span>
+							</span>
+						) : isValidElement(content) && content.type !== Fragment ? (
+							content
+						) : (
+							<span>{content}</span>
+						)}
+					</Tooltip>
+				);
+			})}
 		</Flex>
-	);
-};
+	</Flex>
+);

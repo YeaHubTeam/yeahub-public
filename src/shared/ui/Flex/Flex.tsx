@@ -9,6 +9,7 @@ type FlexAlign = 'start' | 'center' | 'end' | 'normal';
 type FlexWrap = 'wrap' | 'nowrap';
 type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse';
 type FlexGap =
+	| '2'
 	| '4'
 	| '6'
 	| '8'
@@ -27,6 +28,7 @@ type FlexGap =
 	| '40'
 	| '48'
 	| '52'
+	| '56'
 	| '60'
 	| '80'
 	| '95'
@@ -61,6 +63,7 @@ const wrapClasses: Record<FlexWrap, string> = {
 };
 
 const gapClasses: Record<FlexGap, string> = {
+	'2': styles.gap2,
 	'4': styles.gap4,
 	'6': styles.gap6,
 	'8': styles.gap8,
@@ -79,6 +82,7 @@ const gapClasses: Record<FlexGap, string> = {
 	'40': styles.gap40,
 	'48': styles.gap48,
 	'52': styles.gap52,
+	'56': styles.gap56,
 	'60': styles.gap60,
 	'95': styles.gap95,
 	'80': styles.gap80,

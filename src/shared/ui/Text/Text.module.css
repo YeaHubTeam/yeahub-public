@@ -334,3 +334,15 @@
 .no-wrap {
 	text-wrap: nowrap;
 }
+
+.spacious-head2 {
+	font-size: var(--font-size-h-l);
+}
+
+.spacious-head3 {
+	font-size: var(--font-size-large-34);
+}
+
+.text-black-30 {
+	color: var(--color-black-30);
+}

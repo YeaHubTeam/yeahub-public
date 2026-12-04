@@ -1,0 +1,89 @@
+.text-wrapper {
+	width: 246px;
+	max-width: 100%;
+}
+
+.selected-tasks {
+	flex: 1;
+	min-width: 0;
+}
+
+.chip {
+	justify-content: space-between;
+	width: 100%;
+	max-width: 610px;
+	color: var(--color-black-1000);
+	font-size: var(--font-size-p-s);
+}
+
+.drawer {
+	padding: 24px;
+	max-width: 100%;
+}
+
+.drawer-content {
+	display: flex;
+}
+
+.task-card {
+	cursor: pointer;
+	padding: 16px;
+}
+
+.task-card-active {
+	background-color: var(--color-purple-300);
+}
+
+.column {
+	flex-direction: column;
+	gap: 24px;
+}
+
+.column .add-button {
+	align-self: flex-end;
+}
+
+.row {
+	justify-content: space-between;
+}
+
+.task-button {
+	padding: 0;
+	width: 100%;
+	border: none;
+	background-color: inherit;
+	text-align: left;
+}
+
+.input {
+	width: 100%;
+}
+
+@media (width <= 767px) {
+	.drawer {
+		padding: 16px;
+	}
+
+	.row,
+	.summary {
+		flex-direction: column;
+		gap: 16px;
+	}
+}
+
+.plus-svg {
+	margin-left: 8px;
+	width: 18px;
+	height: 18px;
+	stroke-width: 0;
+	fill: var(--color-white-900);
+}
+
+.skeleton-content {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.skeleton-item {
+	max-width: 100%;
+}

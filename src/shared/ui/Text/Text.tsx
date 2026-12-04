@@ -12,6 +12,7 @@ export const textMaxRows = [1, 2, 3, 4] as const;
 
 export interface TextProps {
 	variant: TextVariant;
+	typography?: 'standard' | 'spacious';
 	children: ReactNode;
 	color?: Pallete;
 	maxRows?: (typeof textMaxRows)[number];
@@ -59,6 +60,7 @@ export const Text = forwardRef(
 	(
 		{
 			variant,
+			typography = 'standard',
 			color = 'black-900',
 			maxRows,
 			children,
@@ -80,6 +82,7 @@ export const Text = forwardRef(
 				data-testid={dataTestId}
 				className={classNames(
 					styles[variant],
+					typography === 'spacious' && styles[`spacious-${variant}`],
 					styles[`text-${color}`],
 					maxRows && styles[`text-rows-${maxRows}`],
 					className,

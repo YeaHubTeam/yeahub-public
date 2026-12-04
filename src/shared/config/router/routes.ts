@@ -1,5 +1,19 @@
 export const ROUTES = {
 	appRoute: '/',
+	profile: { page: '/profile' },
+	auth: {
+		login: {
+			route: 'login',
+			page: '/auth/login',
+		},
+		'forgot-password': {
+			page: '/auth/forgot-password',
+		},
+		register: {
+			route: 'register',
+			page: '/auth/register',
+		},
+	},
 	login: `${process.env.NEXT_PUBLIC_APP_SITE_URL}auth/login`,
 	register: `${process.env.NEXT_PUBLIC_APP_SITE_URL}auth/register`,
 	questions: {
@@ -58,7 +72,7 @@ export const ROUTES = {
 	},
 	settings: {
 		route: 'settings',
-		page: process.env.NEXT_PUBLIC_APP_SITE_URL + 'settings',
+		page: '/settings',
 	},
 	avos: {
 		route: 'avos',

@@ -11,6 +11,7 @@ import { Flex } from '@/shared/ui/Flex';
 import { Text } from '@/shared/ui/Text';
 
 import styles from './SimpleStub.module.css';
+import { simpleStubTestIds } from './constants';
 
 export type SimpleStubVariant = 'no-authorized' | 'empty' | 'no-access';
 
@@ -34,8 +35,13 @@ export const SimpleStub = ({ variant, text }: SimpleStubProps) => {
 	return (
 		<Card className={styles.wrapper} withOutsideShadow>
 			<Flex justify="center" align="center" gap="8" direction="column">
-				<Icon width={size} height={size} className={styles.icon} />
-				<Text variant="body4" className={styles.text}>
+				<Icon
+					width={size}
+					height={size}
+					className={styles.icon}
+					data-testid={simpleStubTestIds.simpleStubIcon(variant)}
+				/>
+				<Text variant="body4" className={styles.text} dataTestId={simpleStubTestIds.simpleStubText}>
 					{text}
 				</Text>
 			</Flex>

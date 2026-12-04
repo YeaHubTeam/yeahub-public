@@ -61,6 +61,7 @@ export const Pagination = ({
 	return (
 		<Flex gap="10" align="center">
 			<IconButton
+				type="button"
 				disabled={page === 1}
 				size="small"
 				onClick={onPrevPageClick}
@@ -73,6 +74,8 @@ export const Pagination = ({
 			{startPage > 1 && (
 				<>
 					<button
+						type="button"
+						aria-current={page === 1 ? 'page' : undefined}
 						onClick={handleChangePage(1)}
 						className={classNames(styles['page-button'], {
 							[styles['page-button-active']]: 1 === page,
@@ -95,6 +98,8 @@ export const Pagination = ({
 			{buttonsValues.map((value) =>
 				value ? (
 					<button
+						type="button"
+						aria-current={value === page ? 'page' : undefined}
 						onClick={handleChangePage(value)}
 						className={classNames(styles['page-button'], {
 							[styles['page-button-active']]: value === page,
@@ -118,6 +123,8 @@ export const Pagination = ({
 						color="black-700"
 					/>
 					<button
+						type="button"
+						aria-current={totalPages === page ? 'page' : undefined}
 						onClick={handleChangePage(totalPages)}
 						className={classNames(styles['page-button'], {
 							[styles['page-button-active']]: totalPages === page,
@@ -131,6 +138,7 @@ export const Pagination = ({
 			)}
 
 			<IconButton
+				type="button"
 				disabled={page === totalPages}
 				size="small"
 				onClick={onNextPageClick}

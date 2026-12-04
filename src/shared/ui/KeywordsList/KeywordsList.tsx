@@ -17,15 +17,18 @@ export const KeywordsListTestIds = {
 interface KeywordsListProps {
 	keywords: string[];
 	path?: string;
+	pathMode?: 'next' | 'prefix';
 }
 
-export const KeywordsList = ({ keywords, path = '/' }: KeywordsListProps) => {
+export const KeywordsList = ({ keywords, path = '/', pathMode = 'next' }: KeywordsListProps) => {
 	const searchParams = useSearchParams();
 	const locale = useLocale();
 
 	let href = path;
 
-	if (path === '/') {
+	if (pathMode === 'prefix') {
+		href = path;
+	} else if (path === '/') {
 		const specializationSlug = searchParams?.get('specialization') || DEFAULT_SPECIALIZATION_SLUG;
 		href = `/${locale}/questions/${specializationSlug}?page=1&status=all&titleOrDescription=`;
 	} else {

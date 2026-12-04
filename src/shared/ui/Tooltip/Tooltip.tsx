@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { Children, cloneElement, isValidElement, useRef, useState } from 'react';
+import type { HTMLAttributes, ReactElement, Ref } from 'react';
 
 import {
 	FloatingArrow,
@@ -11,8 +12,10 @@ import {
 	offset,
 	shift,
 	useFloating,
+	useFocus,
 	useHover,
 	useInteractions,
+	useMergeRefs,
 	useRole,
 	useTransitionStyles,
 } from '@floating-ui/react';
@@ -25,6 +28,7 @@ import { TooltipProps } from './types';
 
 export const Tooltip = ({
 	title,
+	titleVariant = 'body3-accent',
 	ariaLabel,
 	children,
 	className,
@@ -57,9 +61,15 @@ export const Tooltip = ({
 	});
 
 	const hover = useHover(context, { move: false, delay: tooltipDelay });
+	const focus = useFocus(context);
 	const role = useRole(context, { role: 'tooltip' });
 
-	const { getReferenceProps, getFloatingProps } = useInteractions([hover, role]);
+	const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus, role]);
+	const child =
+		Children.count(children) === 1 && isValidElement(children)
+			? (children as ReactElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>)
+			: null;
+	const referenceRef = useMergeRefs([refs.setReference, child?.props.ref]);
 	const { styles: transitionStyles } = useTransitionStyles(context);
 
 	const isShowTooltip = isOpen && title && shouldShowTooltip;
@@ -84,9 +94,19 @@ export const Tooltip = ({
 
 	return (
 		<>
-			<span className={styles.children} ref={refs.setReference} {...getReferenceProps()}>
-				{children}
-			</span>
+			{child ? (
+				// Floating UI merges the original child ref with its reference ref.
+				// eslint-disable-next-line react-hooks/refs
+				cloneElement(child, {
+					...getReferenceProps(child.props),
+					className: classnames(styles.children, child.props.className),
+					ref: referenceRef,
+				})
+			) : (
+				<span className={styles.children} ref={referenceRef} tabIndex={0} {...getReferenceProps()}>
+					{children}
+				</span>
+			)}
 			{isShowTooltip && (
 				<FloatingPortal>
 					<div
@@ -106,7 +126,7 @@ export const Tooltip = ({
 							context={context}
 							ref={arrowRef}
 						/>
-						<Text variant="body3-accent">{title}</Text>
+						<Text variant={titleVariant}>{title}</Text>
 					</div>
 				</FloatingPortal>
 			)}

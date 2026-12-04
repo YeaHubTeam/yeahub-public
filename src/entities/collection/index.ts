@@ -16,3 +16,9 @@ export { CollectionAccessInfo } from './ui/CollectionAccessInfo/CollectionAccess
 export { CollectionCompanyInfo } from './ui/CollectionCompanyInfo/CollectionCompanyInfo';
 export { CollectionQuestionsCount } from './ui/CollectionQuestionsCount/CollectionQuestionsCount';
 export { CollectionWarningInfo } from './ui/CollectionWarningInfo/CollectionWarningInfo';
+
+export { CollectionSelect } from './ui/CollectionSelect/CollectionSelect';
+export type {
+	CollectionSelectAction,
+	CollectionSelectProps,
+} from './ui/CollectionSelect/CollectionSelect';

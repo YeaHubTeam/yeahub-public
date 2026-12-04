@@ -1,3 +1,4 @@
+import { Link } from '@/shared/config/navigation';
 import { Flex } from '@/shared/ui/Flex';
 
 import { AdditionalStatInfoItem } from '../AdditionalStatInfoItem/AdditionalStatInfoItem';
@@ -11,9 +12,15 @@ interface PassedQuestionStatInfoProps {
 export const AdditionalStatInfoList = ({ statsInfo }: PassedQuestionStatInfoProps) => {
 	return (
 		<Flex gap="12" className={styles.info}>
-			{statsInfo.map(({ title, value }, index) => (
-				<AdditionalStatInfoItem title={title} value={value} key={index} />
-			))}
+			{statsInfo.map(({ title, value, route }, index) =>
+				route ? (
+					<Link href={route} key={index}>
+						<AdditionalStatInfoItem title={title} value={value} />
+					</Link>
+				) : (
+					<AdditionalStatInfoItem title={title} value={value} key={index} />
+				),
+			)}
 		</Flex>
 	);
 };

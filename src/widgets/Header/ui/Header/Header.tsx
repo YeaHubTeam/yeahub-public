@@ -1,13 +1,20 @@
+import type { HeaderProfileResult } from '@/entities/profile';
 // import { LanguageSwitcher } from '@/features/switch-language';
+import { TariffsButton } from '@/entities/subscription';
 import { AppLogo } from '@/shared/ui/AppLogo';
 import { Flex } from '@/shared/ui/Flex';
 
 import { HeaderAuth } from '../HeaderAuth/HeaderAuth';
+import { HeaderAuthDesktop } from '../HeaderAuth/HeaderAuthDesktop/HeaderAuthDesktop';
 import { HeaderNav } from '../HeaderNav/HeaderNav';
 import styles from './Header.module.css';
 import { HeaderClient } from './HeaderClient';
 
-export const Header = () => {
+export const Header = ({
+	loadHeaderProfileAction,
+}: {
+	loadHeaderProfileAction: () => Promise<HeaderProfileResult>;
+}) => {
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'SiteNavigationElement',
@@ -47,7 +54,15 @@ export const Header = () => {
 				</Flex>
 				<Flex align="center" gap="16">
 					{/*<LanguageSwitcher />*/}
-					<HeaderAuth />
+					<HeaderAuth
+						loadHeaderProfileAction={loadHeaderProfileAction}
+						desktopGuest={
+							<Flex align="center" gap="16">
+								<TariffsButton />
+								<HeaderAuthDesktop />
+							</Flex>
+						}
+					/>
 				</Flex>
 			</Flex>
 			<script

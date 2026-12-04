@@ -43,3 +43,13 @@
 		height: 78px;
 	}
 }
+
+.platform-img {
+	width: 100%;
+}
+
+.platform-skeleton {
+	width: 96px;
+	max-width: 100%;
+	height: 96px;
+}

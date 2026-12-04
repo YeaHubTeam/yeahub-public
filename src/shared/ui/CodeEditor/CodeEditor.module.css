@@ -1,0 +1,24 @@
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  height: 100%;
+  border-radius: 8px;
+  background-color: var(--background-block);
+}
+
+.editor-container {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.output-container {
+  padding: 10px;
+  min-height: 100px;
+  border-radius: 4px;
+  background-color: var(--background-light-block);
+  color: var(--text-color-primary);
+  white-space: pre-wrap;
+}

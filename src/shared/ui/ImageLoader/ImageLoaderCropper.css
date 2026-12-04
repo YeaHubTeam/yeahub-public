@@ -1,0 +1,187 @@
+:where(.image-loader-cropper) .cropper-container {
+	position: relative;
+	direction: ltr;
+	line-height: 0;
+	font-size: var(--font-size-none);
+	touch-action: none;
+	-webkit-touch-callout: none;
+	user-select: none;
+}
+
+:where(.image-loader-cropper) .cropper-container img {
+	display: block;
+	width: 100%;
+	min-width: 0 !important;
+	max-width: none !important;
+	height: 100%;
+	min-height: 0 !important;
+	max-height: none !important;
+	backface-visibility: hidden;
+	image-orientation: 0deg;
+}
+
+:where(.image-loader-cropper) .cropper-wrap-box,
+:where(.image-loader-cropper) .cropper-canvas,
+:where(.image-loader-cropper) .cropper-drag-box,
+:where(.image-loader-cropper) .cropper-crop-box,
+:where(.image-loader-cropper) .cropper-modal {
+	position: absolute;
+	object-fit: contain;
+	inset: 0;
+}
+
+:where(.image-loader-cropper) .cropper-wrap-box,
+:where(.image-loader-cropper) .cropper-canvas {
+	overflow: hidden;
+}
+
+:where(.image-loader-cropper) .cropper-drag-box {
+	background-color: var(--color-white-900);
+	opacity: 0;
+}
+
+:where(.image-loader-cropper) .cropper-modal {
+	background-color: var(--color-black-900);
+	opacity: 0.5;
+}
+
+:where(.image-loader-cropper) .cropper-view-box {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 16px;
+}
+
+:where(.image-loader-cropper) .cropper-face,
+:where(.image-loader-cropper) .cropper-line,
+:where(.image-loader-cropper) .cropper-point {
+	position: absolute;
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0.1;
+}
+
+:where(.image-loader-cropper) .cropper-face {
+	top: 0;
+	left: 0;
+	background-color: var(--color-white-900);
+}
+
+:where(.image-loader-cropper) .cropper-line {
+	background-color: var(--color-purple-700);
+	opacity: 1;
+}
+
+:where(.image-loader-cropper) .cropper-line.line-e {
+	top: 0;
+	right: 0;
+	width: 1px;
+	cursor: ew-resize;
+}
+
+:where(.image-loader-cropper) .cropper-line.line-n {
+	top: 0;
+	left: 0;
+	height: 1px;
+	cursor: ns-resize;
+}
+
+:where(.image-loader-cropper) .cropper-line.line-w {
+	top: 0;
+	left: 0;
+	width: 1px;
+	cursor: ew-resize;
+}
+
+:where(.image-loader-cropper) .cropper-line.line-s {
+	bottom: 0;
+	left: 0;
+	height: 1px;
+	cursor: ns-resize;
+}
+
+:where(.image-loader-cropper) .cropper-point {
+	width: 5px;
+	height: 5px;
+	background-color: var(--color-purple-700);
+	opacity: 1;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-ne {
+	top: -3px;
+	right: -3px;
+	cursor: nesw-resize;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-n,
+:where(.image-loader-cropper) .cropper-point.point-w,
+:where(.image-loader-cropper) .cropper-point.point-e,
+:where(.image-loader-cropper) .cropper-point.point-s {
+	display: none;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-nw {
+	top: -3px;
+	left: -3px;
+	cursor: nwse-resize;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-sw {
+	bottom: -3px;
+	cursor: nesw-resize;
+	left: -3px;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-se {
+	right: -3px;
+	bottom: -3px;
+	cursor: nwse-resize;
+}
+
+:where(.image-loader-cropper) .cropper-point.point-se::before {
+	position: absolute;
+	right: -50%;
+	bottom: -50%;
+	display: block;
+	width: 200%;
+	height: 200%;
+	background-color: var(--color-purple-700);
+	content: ' ';
+	opacity: 0;
+}
+
+:where(.image-loader-cropper) .cropper-invisible {
+	opacity: 0;
+}
+
+:where(.image-loader-cropper) .cropper-bg {
+	background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAAA3NCSVQICAjb4U/gAAAABlBMVEXMzMz////TjRV2AAAACXBIWXMAAArrAAAK6wGCiw1aAAAAHHRFWHRTb2Z0d2FyZQBBZG9iZSBGaXJld29ya3MgQ1M26LyyjAAAABFJREFUCJlj+M/AgBVhF/0PAH6/D/HkDxOGAAAAAElFTkSuQmCC');
+}
+
+:where(.image-loader-cropper) .cropper-hide {
+	position: absolute;
+	display: block;
+	width: 0;
+	height: 0;
+}
+
+:where(.image-loader-cropper) .cropper-hidden {
+	display: none !important;
+}
+
+:where(.image-loader-cropper) .cropper-move {
+	cursor: move;
+}
+
+:where(.image-loader-cropper) .cropper-crop {
+	cursor: crosshair;
+}
+
+:where(.image-loader-cropper) .cropper-disabled .cropper-drag-box,
+:where(.image-loader-cropper) .cropper-disabled .cropper-face,
+:where(.image-loader-cropper) .cropper-disabled .cropper-line,
+:where(.image-loader-cropper) .cropper-disabled .cropper-point {
+	cursor: not-allowed;
+}

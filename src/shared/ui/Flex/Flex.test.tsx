@@ -1,6 +1,4 @@
-import { screen } from '@testing-library/react';
-
-import { renderComponent } from '@/shared/libs/jest/renderComponent/renderComponent';
+import { render as renderComponent, screen } from '@testing-library/react';
 
 import { Flex, FlexProps } from './Flex';
 
@@ -108,4 +106,18 @@ describe('Flex', () => {
 	test('maxHeight', () => {
 		render({ maxHeight: true }, 'max-height');
 	});
+});
+
+test.each(['2', '56'] as const)('supports gap %s', (gap) => {
+	renderComponent(<Flex gap={gap} />);
+	expect(screen.getByTestId('Flex')).toHaveClass(`gap${gap}`);
+});
+test('preserves custom component, props, children and wrap', () => {
+	renderComponent(
+		<Flex componentType="section" wrap="wrap" flex={1} aria-label="layout">
+			content
+		</Flex>,
+	);
+	expect(screen.getByLabelText('layout')).toHaveClass('wrap', 'flex1');
+	expect(screen.getByText('content').tagName).toBe('SECTION');
 });

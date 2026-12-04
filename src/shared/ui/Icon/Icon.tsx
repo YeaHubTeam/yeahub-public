@@ -25,6 +25,7 @@ export const Icon = ({
 	icon,
 	onClick,
 	dataTestId,
+	style,
 	...props
 }: IconProps) => {
 	const SVG = icons[icon];
@@ -39,7 +40,7 @@ export const Icon = ({
 			height={size}
 			onClick={onClick}
 			data-testid={dataTestId}
-			style={{ color: svgColor }}
+			style={{ ...style, ...(color ? { color: svgColor } : {}) }}
 			// viewBox={`0 0 32 32`}
 			// preserveAspectRatio="xMidYMid meet"
 		/>

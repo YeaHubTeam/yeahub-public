@@ -7,17 +7,19 @@ import { getStylePrefix } from './helpers';
 import { ButtonProps } from './types';
 
 export const ButtonSkeleton = ({
+	dataTestId,
 	className,
 	variant = 'primary',
 	fullWidth,
 	size = 'medium',
 	destructive,
 	width,
-}: ButtonProps & { width?: number }) => {
+}: ButtonProps & { width?: string | number }) => {
 	const stylePrefix = getStylePrefix(variant);
 
 	return (
 		<Skeleton
+			dataTestId={dataTestId}
 			borderRadius={12}
 			width={width}
 			className={classnames(

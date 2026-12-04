@@ -59,3 +59,7 @@ tr.row td {
 		top: 3px;
 	}
 }
+
+.click {
+	cursor: pointer;
+}

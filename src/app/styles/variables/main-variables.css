@@ -50,7 +50,7 @@
   --font-size-h-l: 40px;
   --font-size-h-xl: 50px;
   --font-size-h-xxl: 60px;
-  --font-family: "Manrope", sans-serif;
+  --font-family: var(--font-manrope, "Manrope", sans-serif);
   --font-weight-400: 400;
   --font-weight-500: 500;
   --font-weight-600: 600;
