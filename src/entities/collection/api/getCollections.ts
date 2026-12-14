@@ -1,9 +1,7 @@
 import { apiFetch } from '@/shared/api';
-import { route } from '@/shared/libs';
 
 import { collectionApiUrls } from '../model/constants/collection';
 import type {
-	Collection,
 	GetCollectionSlugsResponse,
 	GetCollectionsListParamsRequest,
 	GetCollectionsListResponse,
@@ -20,10 +18,6 @@ export async function getCollectionsList(params: GetCollectionsListParamsRequest
 	});
 }
 
-export async function getCollectionById(id: number) {
-	return apiFetch<Collection>(route(collectionApiUrls.getCollectionById, id || ''));
-}
-
 export async function getCollectionSlugs(params?: GetCollectionsSlugsParamsRequest) {
 	return apiFetch<GetCollectionSlugsResponse>(collectionApiUrls.getSlugs, {
 		searchParams: {
@@ -32,8 +26,4 @@ export async function getCollectionSlugs(params?: GetCollectionsSlugsParamsReque
 			specializationSlug: params?.specializationSlug,
 		},
 	});
-}
-
-export async function getCollectionBySlug(slug: string) {
-	return apiFetch<Collection>(route(collectionApiUrls.getCollectionBySlug, slug));
 }

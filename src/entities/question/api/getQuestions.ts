@@ -21,12 +21,6 @@ export async function getQuestionsList(params: GetQuestionsListParamsRequest) {
 	});
 }
 
-export async function getCollectionQuestions(id: number, limit: number) {
-	return apiFetch<GetQuestionsListResponse>(
-		`${questionApiUrls.getQuestionsList}?skillFilterMode=ANY&collection=${id}&limit=${limit}`,
-	);
-}
-
 export async function getQuestionSlugs(params?: GetQuestionsSlugsParamsRequest) {
 	return apiFetch<GetQuestionSlugsResponse>(questionApiUrls.getSlugs, {
 		searchParams: {

@@ -15,8 +15,6 @@ export { ChooseQuestionComplexity } from './ui/ChooseQuestionComplexity/ChooseQu
 export { ChooseQuestionComplexitySkeleton } from './ui/ChooseQuestionComplexity/ChooseQuestionComplexity.skeleton';
 export {
 	getQuestionsList,
-	getQuestionById,
-	getCollectionQuestions,
 	getQuestionSlugs,
 	getQuestionsSpecializationByIdCount,
 } from './api/getQuestions';
