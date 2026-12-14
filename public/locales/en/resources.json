@@ -1,15 +1,4 @@
 {
-	"stub": {
-		"empty": {
-			"resources": {
-				"title": "It seems that there are no resources here yet",
-				"subtitle": "Create your first useful resource and start adding content to the knowledge base"
-			}
-		}
-	},
-	"header": {
-		"title": "Useful IT resources"
-	},
 	"type": {
 		"video": "Video",
 		"podcast": "Podcast",
@@ -25,14 +14,5 @@
 		"chat": "Chat",
 		"tool": "Tool",
 		"documentation": "Documentation"
-	},
-	"search": {
-		"placeholder": "Enter a query…"
-	},
-	"resources": {
-		"title": "Resource types"
-	},
-	"seo": {
-		"title": "Resources for {specialization} specialization"
 	}
 }

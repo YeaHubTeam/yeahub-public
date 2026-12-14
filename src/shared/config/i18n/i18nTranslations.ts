@@ -87,33 +87,9 @@ export enum Footer {
 }
 
 export enum Questions {
-	IMAGE_ALT = 'image-alt',
-	SHORT_ANSWER_TITLE = 'short.answer.title',
-	LONG_ANSWER_TITLE = 'long.answer.title',
-	ADDITIONAL_INFO_LEVEL = 'additional.info.level',
-	ADDITIONAL_INFO_SKILLS = 'additional.info.skills',
-	ADDITIONAL_INFO_KEYWORDS = 'additional.info.keywords',
-	REGISTER = 'register',
-	QUESTIONS_TITLE = 'questions_title',
-	QUESTIONS_RATE = 'questions.rate',
-	QUESTIONS_COMPLEXITY = 'questions.complexity',
-	QUESTIONS_LINK = 'questions.link',
-	QUESTIONS_RATE_TITLE = 'questions.rate_title',
-	QUESTIONS_SEARCH_PLACEHOLDER = 'search.placeholder',
-	QUESTIONS_STATUS_UNLEARNED = 'questions.status.unlearned',
-	QUESTIONS_STATUS_LEARNED = 'questions.status.learned',
-	QUESTIONS_STATUS_ALL = 'questions.status.all',
-	QUESTIONS_STATUS_FAVORITE = 'questions.status.favorite',
-	QUESTIONS_STATUS_TITLE = 'questions.status.title',
-	PREVIEW_TITLE = 'preview.title',
-	COMMUNITY_JOIN = 'community.join',
-	PREVIEW_LOCKED_COLLECTION = 'preview.locked.collection',
-	PREVIEW_EMPTY_COLLECTION = 'preview.empty.collection',
+	RATE = 'rate',
+	COMPLEXITY = 'complexity',
 	COUNT = 'count',
-
-	STUB_EMPTY_TITLE = 'stub.empty.title',
-	STUB_EMPTY_SUBTITLE = 'stub.empty.subtitle',
-	STUB_NOT_AUTH_TITLE = 'stub.not_auth.title',
 }
 
 export enum Media {
@@ -218,63 +194,10 @@ export enum Learning {
 }
 
 export enum Collections {
-	TITLE_FULL = 'title.full',
-	TITLE_SHORT = 'title.short',
-	TITLE_LABEL = 'title.label',
-	DESCRIPTION_FULL = 'description.full',
-	DESCRIPTION_SHORT = 'description.short',
-	DESCRIPTION_LABEL = 'description.label',
-	DESCRIPTION_PLACEHOLDER = 'description.placeholder',
-	ICON_TITLE = 'icon.title',
-	ICON_TITLE_SHORT = 'icon.title-short',
-	ICON_LABEL = 'icon.label',
-	TARIFF_CHOOSE = 'tariff.chooseCollections',
-	TARIFF_LABEL = 'tariff.label',
 	TARIFF_PAID = 'tariff.paid',
 	TARIFF_FREE = 'tariff.free',
-	SELECT_SELECTED = 'select.selected',
-	EMPTY = 'empty',
-	STUB_EMPTY_TITLE = 'stub-empty.title',
-	STUB_EMPTY_SUBTITLE = 'stub-empty.subtitle',
-	IMAGE_SRC = 'image-src',
-	CREATE_PAGE_TITLE = 'create-page-title',
-	EDIT_PAGE_TITLE = 'edit.page.title',
-	ADDITIONAL_INFO_ACCESS = 'access',
-	ADDITIONAL_INFO_ARIA_LABEL = 'additional.aria-label',
-	QUESTIONS_SHORT = 'questions.short',
-	QUESTIONS_LABEL = 'questions.label',
-	QUESTIONS_SELECTED = 'questions.selected',
-	QUESTIONS_ADDITIONAL_INFO = 'numberOfQuestions',
 	QUESTIONS_COUNT = 'questions.length',
 	IMAGE_ALT = 'image-alt',
-	SEARCH_PLACEHOLDER = 'search.placeholder',
-	COLLECTIONS_TITLE = 'collections.title',
-	COLLECTIONS_DETAIL = 'collections.detail',
-	COLLECTIONS_TRAIN = 'collections.train',
-	SPECIALIZATIONS_SHOW_ALL = 'specializations.show-all',
-	SPECIALIZATIONS_HIDE = 'specializations.hide',
-	SPECIALIZATION_TITLE = 'specialization.title',
-	SPECIALIZATION_LABEL = 'specialization.label',
-	KEYWORDS_TITLE = 'keywords.title',
-	KEYWORDS_LABEL = 'keywords.label',
-	TAGS_TITLE = 'tags.title',
-	TOOLTIP_TITLE = 'tooltip.title',
-	TOOLTIP_ARIA_LABEL = 'tooltip.aria-label',
-	COMPANY_TITLE = 'company.title',
-	COMPANY_LABEL = 'company.label',
-	NAVIGATION_PREVIOUS = 'navigation.previous',
-	NAVIGATION_NEXT = 'navigation.next',
-
-	WARNING_INTRO = 'warning.intro',
-	WARNING_DISCLAIMER = 'warning.disclaimer',
-
-	BANNER_INTERVIEW_TITLE = 'banner-interview.title',
-	BANNER_INTERVIEW_DESCRIPTION = 'banner-interview.description',
-	BANNER_INTERVIEW_LINK = 'banner-interview.link',
-	BANNER_INTERVIEW_WATCH_BUTTON = 'banner-interview.watch-button',
-	SORT_AUTHOR_TITLE = 'sort.author.title',
-
-	COLLECTION_TITLE = 'collection-title',
 }
 
 export enum InterviewQuiz {
@@ -342,15 +265,6 @@ export enum Analytics {
 	HH_ANALYTICS_TABLE_SKILLS = 'hhAnalytics.table.skills',
 	HH_ANALYTICS_TABLE_KEYWORDS = 'hhAnalytics.table.keywords',
 	HH_ANALYTICS_TABLE_COUNT = 'hhAnalytics.table.count',
-}
-
-export enum Resources {
-	HEADER_TITLE = 'header.title',
-	SEO_TITLE = 'seo.title',
-	SEARCH_PLACEHOLDER = 'search.placeholder',
-	RESOURCES_TITLE = 'resources.title',
-	STUB_EMPTY_RESOURCES_TITLE = 'stub.empty.resources.title',
-	STUB_EMPTY_RESOURCES_SUBTITLE = 'stub.empty.resources.subtitle',
 }
 
 export enum Landing {
@@ -743,20 +657,9 @@ export enum Mentor {
 
 export enum Tasks {
 	NOT_AVAILABLE = 'not_available',
-	TITLE_SHORT = 'title.short',
 	TITLE_HIDE = 'title.hide',
-	SEARCH_PLACEHOLDER = 'search.placeholder',
-	DIFFICULTY_TITLE = 'difficulty.title',
-	DIFFICULTY_SUBTITLE = 'difficulty.subtitle',
-	DIFFICULTY_TITLE_SHORT = 'difficulty.title.short',
-	LANGUAGES_TITLE = 'languages.title',
-	COMPANIES_TITLE = 'companies.title',
 	STUB_EMPTY_TASKS_PUBLIC_TITLE = 'stub.empty_tasks.public.title',
 	STUB_EMPTY_TASKS_PUBLIC_SUBTITLE = 'stub.empty_tasks.public.subtitle',
-	STUB_EMPTY_TASKS_PUBLIC_FILTERS_SUBTITLE = 'stub.empty_tasks.public.filters.subtitle',
-	CATEGORY_TITLE = 'category.title',
-	CATEGORY_SUBTITLE = 'category.subtitle',
-	CATEGORY_PLACEHOLDER = 'category.placeholder',
 	CATEGORY_DATA_STRUCTURES = 'category.data_structures',
 	CATEGORY_ALGORITHMS = 'category.algorithms',
 	CATEGORY_ARRAYS = 'category.arrays',
@@ -790,7 +693,6 @@ export enum Tasks {
 	CATEGORY_CACHING = 'category.caching',
 	CATEGORY_POINTERS = 'category.pointers',
 	CATEGORY_PATTERNS = 'category.patterns',
-	COUNT = 'count',
 }
 
 export enum Subscription {

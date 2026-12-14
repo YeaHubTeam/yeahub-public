@@ -4,8 +4,6 @@ import { Response, SortOrder } from '@/shared/libs';
 
 export type TaskDifficulty = 1 | 2 | 3 | 4 | 5;
 
-export type TaskSubscriptionLevel = 'free' | 'premium';
-
 export interface Task {
 	id: string;
 	name: string;
@@ -93,13 +91,3 @@ export interface GetTasksListParams {
 }
 
 export type GetTasksListResponse = Response<Task[]>;
-
-export type GetTaskByIdResponse = Task;
-
-export interface TaskSlug {
-	id: number;
-	slug: string;
-	title: string;
-}
-
-export type GetTasksSlugsResponse = Response<TaskSlug[]>;

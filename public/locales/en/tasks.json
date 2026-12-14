@@ -1,27 +1,9 @@
 {
 	"not_available": "he task is available to the members",
 	"title": {
-		"short": "Coding tasks",
 		"hide": "The task name is only available to users with a subscription"
 	},
-	"search": {
-		"placeholder": "Enter a task..."
-	},
-	"difficulty": {
-		"title": {
-			"long": "Question difficulty",
-			"short": "Difficulty"
-		},
-		"subtitle": "Select a task difficulty"
-	},
-	"languages": {
-		"title": "Programming languages"
-	},
-	"companies": {
-		"title": "Companies"
-	},
 	"category": {
-		"title": "Task category",
 		"data_structures": "Data structures",
 		"algorithms": "Algorithmics",
 		"arrays": "Arrays",
@@ -56,15 +38,11 @@
 		"pointers": "Pointers",
 		"patterns": "Patterns"
 	},
-	"count": "Tasks count",
 	"stub": {
 		"empty_tasks": {
 			"public": {
 				"title": "No tasks found yet",
-				"subtitle": "Tasks are added periodically, just wait a bit",
-				"filters": {
-					"subtitle": "Try changing the query or conditions to search for a task."
-				}
+				"subtitle": "Tasks are added periodically, just wait a bit"
 			}
 		},
 		"empty.task": {

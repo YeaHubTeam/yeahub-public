@@ -21,8 +21,8 @@ export const QuestionGradeList = async ({
 
 	return (
 		<Flex componentType="ul" gap="24" className={className}>
-			<GradeChip label={t(Questions.QUESTIONS_RATE)} value={rate} size={size} />
-			<GradeChip label={t(Questions.QUESTIONS_COMPLEXITY)} value={complexity} size={size} />
+			<GradeChip label={t(Questions.RATE)} value={rate} size={size} />
+			<GradeChip label={t(Questions.COMPLEXITY)} value={complexity} size={size} />
 		</Flex>
 	);
 };
