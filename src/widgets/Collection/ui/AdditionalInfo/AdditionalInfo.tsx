@@ -9,11 +9,7 @@ import {
 	CollectionCompanyInfo,
 	CollectionQuestionsCount,
 } from '@/entities/collection';
-import {
-	MediaLinksBanner,
-	SocialMedia,
-	getChannelsForSpecialization,
-} from '@/entities/socialMedia';
+import { SocialMedia } from '@/entities/socialMedia';
 import { SpecializationsList } from '@/entities/specialization';
 import { Collections, i18Namespace } from '@/shared/config';
 import { Card } from '@/shared/ui/Card';
@@ -42,8 +38,6 @@ export const AdditionalInfo = ({
 }: AdditionalInfoProps) => {
 	const t = useTranslations(i18Namespace.collection);
 
-	const media = getChannelsForSpecialization(specializations);
-
 	return (
 		<>
 			<Card className={classnames(className)} withOutsideShadow>
@@ -62,7 +56,6 @@ export const AdditionalInfo = ({
 					<CollectionCompanyInfo company={company} />
 					<CollectionAccessInfo isFree={isFree} />
 					<CollectionQuestionsCount questionsCount={questionsCount} />
-					{media && <MediaLinksBanner mediaLink={media} />}
 				</Flex>
 			</Card>
 		</>

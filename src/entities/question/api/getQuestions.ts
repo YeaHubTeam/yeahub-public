@@ -7,7 +7,6 @@ import type {
 	GetQuestionsListParamsRequest,
 	GetQuestionsListResponse,
 	GetQuestionsSlugsParamsRequest,
-	Question,
 } from '../model/types/question';
 import { GetQuestionsBySpecializationCountResponse } from '../model/types/question';
 
@@ -20,10 +19,6 @@ export async function getQuestionsList(params: GetQuestionsListParamsRequest) {
 			skillFilterMode: params.skillFilterMode ?? 'ANY',
 		},
 	});
-}
-
-export async function getQuestionById(id: number) {
-	return apiFetch<Question>(route(questionApiUrls.getQuestionById, id || ''));
 }
 
 export async function getCollectionQuestions(id: number, limit: number) {
@@ -40,10 +35,6 @@ export async function getQuestionSlugs(params?: GetQuestionsSlugsParamsRequest) 
 			specializationSlug: params?.specializationSlug,
 		},
 	});
-}
-
-export async function getQuestionBySlug(slug: string) {
-	return apiFetch<Question>(route(questionApiUrls.getQuestionBySlug, slug));
 }
 
 export async function getQuestionsSpecializationByIdCount(specializationId: number) {
