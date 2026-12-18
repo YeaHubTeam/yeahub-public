@@ -90,6 +90,10 @@ export enum Questions {
 	RATE = 'rate',
 	COMPLEXITY = 'complexity',
 	COUNT = 'count',
+	TITLE = 'title',
+	SPECIALIZATIONS = 'specializations',
+	SKILLS = 'skills',
+	SEARCH = 'search',
 }
 
 export enum Media {

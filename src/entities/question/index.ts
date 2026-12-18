@@ -20,3 +20,4 @@ export {
 } from './api/getQuestions';
 export { PreviewQuestionsItem } from './ui/PreviewQuestionsItem/PreviewQuestionsItem';
 export { ChooseQuestionCount } from './ui/ChooseQuestionCount/ChooseQuestionCount';
+export { QUESTIONS_COMPLEXITY } from './model/constants/question';
