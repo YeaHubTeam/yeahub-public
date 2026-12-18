@@ -1,0 +1,11 @@
+.main {
+	flex: 1;
+	min-width: 0;
+	max-width: 804px;
+}
+
+.filters {
+	flex-shrink: 0;
+	width: 360px;
+	height: 100%;
+}
