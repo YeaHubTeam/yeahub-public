@@ -196,8 +196,11 @@ export enum Learning {
 export enum Collections {
 	TARIFF_PAID = 'tariff.paid',
 	TARIFF_FREE = 'tariff.free',
+	TARIFF_TITLE = 'tariff.title',
 	QUESTIONS_COUNT = 'questions.length',
 	IMAGE_ALT = 'image-alt',
+	TITLE = 'title',
+	SEARCH_PLACEHOLDER = 'search.placeholder',
 }
 
 export enum InterviewQuiz {

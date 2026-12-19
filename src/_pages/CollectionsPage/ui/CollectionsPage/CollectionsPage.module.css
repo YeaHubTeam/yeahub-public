@@ -1,0 +1,14 @@
+.collections-card {
+	flex: 1;
+	min-width: 0;
+}
+
+.filters-card {
+	flex-shrink: 0;
+	width: 380px;
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+}

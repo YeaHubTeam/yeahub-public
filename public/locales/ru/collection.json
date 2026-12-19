@@ -1,10 +1,15 @@
 {
+	"title": "Коллекции",
+	"search": {
+		"placeholder": "Введите запрос..."
+	},
 	"image-alt": "Вопросы с собеседования {title} по темам {keywords}",
 	"questions": {
 		"length": "{count, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}}"
 	},
 	"tariff": {
 		"paid": "Для участников",
-		"free": "Для всех"
+		"free": "Для всех",
+		"title": "Доступ"
 	}
 }

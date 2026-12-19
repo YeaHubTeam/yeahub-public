@@ -1,6 +1,7 @@
 export type {
 	Collection,
 	CollectionTariff,
+	GetCollectionsListResponse,
 	GetCollectionsListParamsRequest,
 	CollectionSlug,
 } from './model/types/collection';

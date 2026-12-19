@@ -1,7 +1,12 @@
 {
+	"title": "Collections",
+	"search": {
+		"placeholder": "Enter a query..."
+	},
 	"tariff": {
 		"paid": "For participants",
-		"free": "For all"
+		"free": "For all",
+		"title": "Access"
 	},
 	"image-alt": "Questions from the {title} interview on the topics {keywords}",
 	"questions": {
